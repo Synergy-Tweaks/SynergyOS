@@ -132,8 +132,8 @@ actions:
  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace_41040327\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}', operation: delete, iso: true}
  
  # Disable Memory Compression
- # Disable-MMAgent requires SysMain running (error 1058 otherwise); services.yml disables SysMain afterwards
- - !powerShell: {command: 'Disable-MMAgent -MemoryCompression', wait: true}
+ # Disable-MMAgent needs SysMain startable (1058 when it is Disabled). 1.6 and 1.7 left SysMain Disabled on upgrades; fix the startup type only in that case.
+ - !powerShell: {command: 'if ((Get-Service SysMain).StartType -eq "Disabled") { Set-Service SysMain -StartupType Automatic }; Disable-MMAgent -MemoryCompression', wait: true}
 
  - !writeStatus {status: "Disabling Mitigations"}
  - !cmd: {command: '"mitigations.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-mitigations"}
