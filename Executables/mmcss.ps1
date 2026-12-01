@@ -335,26 +335,12 @@ function Get-PrimaryDriverKind {
     return $null
 }
 
-function Set-NetAdapterCxProfile {
-    Write-MmcssLog 'NetAdapterCx detected - disabling MMCSS'
-    Set-RegistryValue -Path $MmcssService -Name Start -Type DWord -Value 4
-    Set-RegistryValue -Path $SystemProfile -Name SystemResponsiveness -Type DWord -Value 100
-}
-
 function Set-NdisProfile {
     Write-MmcssLog 'NDIS detected - applying custom MMCSS profile'
     Set-RegistryValue -Path $MmcssService -Name Start -Type DWord -Value 2
     Set-RegistryValue -Path $SystemProfile -Name SystemResponsiveness -Type DWord -Value 10
     Set-RegistryValue -Path $SystemProfile -Name NoLazyMode -Type DWord -Value 0
     Set-RegistryValue -Path $SystemProfile -Name IdleDetectionCycles -Type DWord -Value 1
-
-
-    foreach ($task in 'Audio', 'Playback', 'Pro Audio') {
-        $taskPath = Join-Path $SystemProfile "Tasks\$task"
-        Set-RegistryValue -Path $taskPath -Name 'Priority' -Type DWord -Value 1
-        Set-RegistryValue -Path $taskPath -Name 'Scheduling Category' -Type String -Value 'Medium'
-        Set-RegistryValue -Path $taskPath -Name 'Priority When Yielded' -Type DWord -Value 1
-    }
 }
 
 Write-MmcssLog 'Starting MMCSS NIC detection'
@@ -366,7 +352,7 @@ if (-not $driverKind) {
 }
 
 if ($driverKind -eq 'NetAdapterCx') {
-    Set-NetAdapterCxProfile
+    Write-MmcssLog 'NetAdapterCx detected - leaving MMCSS untouched'
 } else {
     Set-NdisProfile
 }
