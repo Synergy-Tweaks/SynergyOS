@@ -64,65 +64,69 @@ function Get-LatestSynToolkitInstaller {
         [Parameter(Mandatory = $true)][string]$MetadataPath
     )
 
-    $releaseApiUrl = 'https://api.github.com/repos/Synergy-Tweaks/SynToolkit/releases/latest'
+    $script:SynToolkitFailureReason = $null
+    $releaseApiUrl = 'https://api.github.com/repos/Synergy-Tweaks/SynToolkit/releases?per_page=100'
     if (!(Get-RemoteFile -Url $releaseApiUrl -Path $MetadataPath -Name 'SynToolkit release metadata')) {
+        $script:SynToolkitFailureReason = 'release metadata could not be downloaded'
         return $null
     }
 
     try {
-        $release = Get-Content -LiteralPath $MetadataPath -Raw | ConvertFrom-Json -ErrorAction Stop
+        $releases = Get-Content -LiteralPath $MetadataPath -Raw | ConvertFrom-Json -ErrorAction Stop
     }
     catch {
+        $script:SynToolkitFailureReason = 'release metadata could not be read'
         Write-Error "SynToolkit release metadata could not be read."
         return $null
     }
 
-    if ($release.prerelease -or $release.draft) {
-        Write-Error 'SynToolkit latest-release metadata did not identify a published Stable release.'
-        return $null
-    }
+    foreach ($release in $releases) {
+        if ($release.prerelease -or $release.draft) {
+            continue
+        }
 
-    $stableAssets = @($release.assets | Where-Object {
-            $_.name -match '^SynToolkit-Setup-\d+(?:\.\d+){1,3}-Stable\.exe$'
-        })
-
-    if ($stableAssets.Count -eq 0) {
         $stableAssets = @($release.assets | Where-Object {
-                $_.name -match '^SynToolkit-Setup(?:-\d+(?:\.\d+){1,3})?\.exe$'
+                $_.name -match '^SynToolkit-Setup-\d+(?:\.\d+){1,3}-Stable\.exe$'
             })
+
+        if ($stableAssets.Count -eq 0) {
+            $stableAssets = @($release.assets | Where-Object {
+                    $_.name -match '^SynToolkit-Setup(?:-\d+(?:\.\d+){1,3})?\.exe$'
+                })
+        }
+
+        if ($stableAssets.Count -ne 1) {
+            continue
+        }
+
+        $asset = $stableAssets[0]
+        try {
+            $downloadUri = [Uri]$asset.browser_download_url
+        }
+        catch {
+            continue
+        }
+
+        if (($downloadUri.Scheme -ne 'https') -or ($downloadUri.Host -ne 'github.com')) {
+            continue
+        }
+
+        $digestMatch = [regex]::Match([string]$asset.digest, '^sha256:([A-Fa-f0-9]{64})$')
+        if (!$digestMatch.Success) {
+            continue
+        }
+
+        return [PSCustomObject]@{
+            Version = [string]$release.tag_name
+            Url     = $downloadUri.AbsoluteUri
+            FileName = [string]$asset.name
+            Sha256  = $digestMatch.Groups[1].Value.ToUpperInvariant()
+        }
     }
 
-    if ($stableAssets.Count -ne 1) {
-        Write-Error "SynToolkit release '$($release.tag_name)' did not contain exactly one Stable installer asset."
-        return $null
-    }
-
-    $asset = $stableAssets[0]
-    try {
-        $downloadUri = [Uri]$asset.browser_download_url
-    }
-    catch {
-        Write-Error 'SynToolkit release metadata contained an invalid installer URL.'
-        return $null
-    }
-
-    if (($downloadUri.Scheme -ne 'https') -or ($downloadUri.Host -ne 'github.com')) {
-        Write-Error 'SynToolkit release metadata pointed to an unexpected installer host.'
-        return $null
-    }
-
-    $digest = [string]$asset.digest
-    if ($digest -notmatch '^sha256:([A-Fa-f0-9]{64})$') {
-        Write-Error "SynToolkit release '$($release.tag_name)' did not provide a valid SHA-256 checksum."
-        return $null
-    }
-
-    return [PSCustomObject]@{
-        Version = [string]$release.tag_name
-        Url     = $downloadUri.AbsoluteUri
-        FileName = [string]$asset.name
-        Sha256  = $Matches[1].ToUpperInvariant()
-    }
+    $script:SynToolkitFailureReason = 'no published Stable release with a valid installer and SHA-256 checksum was found'
+    Write-Error 'SynToolkit metadata did not contain a published Stable release with a valid installer and SHA-256 checksum.'
+    return $null
 }
 
 $tempDir = Join-Path -Path $env:TEMP -ChildPath ([guid]::NewGuid().ToString())
@@ -132,6 +136,7 @@ Push-Location $tempDir
 if ($SynToolkit) {
     $synToolkitInstaller = Get-LatestSynToolkitInstaller -MetadataPath "$tempDir\SynToolkit-release.json"
     if (!$synToolkitInstaller) {
+        Write-Output "SynToolkit was NOT installed: $script:SynToolkitFailureReason. Install it manually: https://github.com/Synergy-Tweaks/SynToolkit/releases/latest"
         Remove-TempDirectory
         exit 1
     }
@@ -139,6 +144,7 @@ if ($SynToolkit) {
     $synToolkitInstallerPath = Join-Path $tempDir $synToolkitInstaller.FileName
     Write-Output "Downloading SynToolkit $($synToolkitInstaller.Version)..."
     if (!(Get-RemoteFile -Url $synToolkitInstaller.Url -Path $synToolkitInstallerPath -Name 'SynToolkit' -Sha256 $synToolkitInstaller.Sha256)) {
+        Write-Output "SynToolkit was NOT installed: download or checksum verification failed. Install it manually: https://github.com/Synergy-Tweaks/SynToolkit/releases/latest"
         Remove-TempDirectory
         exit 1
     }
@@ -147,6 +153,7 @@ if ($SynToolkit) {
     $installerProcess = Start-Process -FilePath $synToolkitInstallerPath -WindowStyle Hidden -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
 
     if ($installerProcess.ExitCode -ne 0) {
+        Write-Output "SynToolkit was NOT installed: setup failed with exit code $($installerProcess.ExitCode). Install it manually: https://github.com/Synergy-Tweaks/SynToolkit/releases/latest"
         Write-Error "SynToolkit setup failed with exit code $($installerProcess.ExitCode)."
         Remove-TempDirectory
         exit 1
