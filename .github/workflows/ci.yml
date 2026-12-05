@@ -1,0 +1,89 @@
+name: Validate playbook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Validate playbook.conf version
+        shell: powershell
+        run: |
+          [xml]$playbook = Get-Content -Raw -LiteralPath playbook.conf
+          $version = [string]$playbook.Playbook.Version
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw 'playbook.conf: <Version> is missing or empty.'
+          }
+          Write-Host "Playbook version: $version"
+
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $files = @(Get-ChildItem -Path . -Recurse -File | Where-Object {
+            $_.Extension -in '.ps1', '.psm1' -and $_.FullName -notmatch '[\\/]\.git[\\/]'
+          })
+          $failed = $false
+          foreach ($file in $files) {
+            $tokens = $null
+            $parseErrors = $null
+            try {
+              [System.Management.Automation.Language.Parser]::ParseFile(
+                $file.FullName, [ref]$tokens, [ref]$parseErrors
+              ) | Out-Null
+            } catch {
+              $failed = $true
+              Write-Host "::error file=$($file.FullName)::$($_.Exception.Message)"
+              continue
+            }
+            if ($null -ne $parseErrors -and $parseErrors.Count -gt 0) {
+              $failed = $true
+              $relativePath = $file.FullName.Substring((Get-Location).Path.Length + 1).Replace('\', '/')
+              foreach ($parseError in $parseErrors) {
+                Write-Host "::error file=$relativePath,line=$($parseError.Extent.StartLineNumber),col=$($parseError.Extent.StartColumnNumber)::$($parseError.Message)"
+              }
+            }
+          }
+          if ($failed) { exit 1 }
+          Write-Host "PowerShell syntax OK: $($files.Count) files"
+
+      - name: Install PyYAML
+        shell: pwsh
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: Validate YAML syntax
+        shell: python
+        run: |
+          from pathlib import Path
+          import yaml
+
+          class AmeLoader(yaml.SafeLoader):
+              pass
+
+          AmeLoader.add_multi_constructor("!", lambda loader, suffix, node: None)
+
+          files = sorted(
+              path for path in Path(".").rglob("*")
+              if path.is_file() and path.suffix.lower() in {".yml", ".yaml"} and ".git" not in path.parts
+          )
+          failed = False
+          for path in files:
+              try:
+                  with path.open("r", encoding="utf-8-sig") as handle:
+                      yaml.load(handle, Loader=AmeLoader)
+              except Exception as error:
+                  failed = True
+                  print(f"::error file={path.as_posix()}::{error}")
+          if failed:
+              raise SystemExit(1)
+          print(f"YAML syntax OK: {len(files)} files")
