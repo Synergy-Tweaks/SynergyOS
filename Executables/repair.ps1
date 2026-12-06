@@ -32,9 +32,17 @@ $webview = "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application"
 if (-not (Test-Path $webview) -or -not (Get-ChildItem $webview)) {
     $setup = Join-Path $env:TEMP 'MicrosoftEdgeWebview2Setup.exe'
     try {
-        Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup -UseBasicParsing
+        Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup -UseBasicParsing -TimeoutSec 30
         Start-Process -FilePath $setup -ArgumentList '/silent', '/install' -Wait
     } catch {
         Write-Output "WebView2 runtime could not be installed: $($_.Exception.Message)"
     }
+}
+
+# 5. the text input service dll was pointed at MSCTF.DLL by older builds
+$textInput = 'HKLM:\SYSTEM\CurrentControlSet\Services\TextInputManagementService\Parameters'
+$textInputDll = Join-Path $env:SystemRoot 'System32\TabSvc.dll'
+$current = (Get-ItemProperty -Path $textInput -Name 'ServiceDll').ServiceDll
+if ($current -match 'MSCTF\.DLL$' -and (Test-Path -LiteralPath $textInputDll)) {
+    Set-ItemProperty -Path $textInput -Name 'ServiceDll' -Value $textInputDll -Type ExpandString
 }
