@@ -1,6 +1,54 @@
-# Added to Ignore any Test APBX Files
+# Test playbook packages
 *.apbx
 
 # Local IDE / tool state
 .vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.code-workspace
 opencode.json
+
+# Internal notes and reports
+/TASKS.md
+/CLAUDE.md
+SYN*-report.md
+docs/reports/
+docs/superpowers/
+
+# Local logs, temp files, backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*.dmp
+*.etl
+
+# Local virtual machines and archives
+*.iso
+*.vhd
+*.vhdx
+*.avhdx
+*.vmdk
+*.qcow2
+*.zip
+*.7z
+*.rar
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python / OS junk
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
