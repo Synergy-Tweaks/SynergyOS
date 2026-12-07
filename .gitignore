@@ -1,2 +1,6 @@
 # Added to Ignore any Test APBX Files
 *.apbx
+
+# Local IDE / tool state
+.vs/
+opencode.json
