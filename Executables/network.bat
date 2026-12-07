@@ -27,12 +27,14 @@ set "APRESENT="
 for /f "usebackq delims=" %%s in (`powershell.exe -NoProfile -Command "$a=Get-NetAdapter -InterfaceDescription $env:ADESC -EA SilentlyContinue | Select-Object -First 1; if($a){'1'}"`) do set "APRESENT=%%s"
 if not defined APRESENT goto :eof
 
+:: Hybrid-S: flow control on to prevent drops; interrupt moderation off for latency;
+:: max receive buffers; transmit buffers and ITR stay at driver defaults.
 :: Standard Settings
 call :SetParam "*EEE"                         EXACT 0
-call :SetParam "*FlowControl"                 EXACT 0
+call :SetParam "*FlowControl"                 EXACT 3
+call :SetParam "*InterruptModeration"         EXACT 0
 call :SetParam "*RSS"                         EXACT 1
-call :SetParam "*ReceiveBuffers"              CAP 1024
-call :SetParam "*TransmitBuffers"             CAP 512
+call :SetParam "*ReceiveBuffers"              MAX
 call :SetParam "*WakeOnMagicPacket"           EXACT 0
 call :SetParam "*WakeOnPattern"               EXACT 0
 call :SetParam "*ModernStandbyWoLMagicPacket" EXACT 0
@@ -57,13 +59,13 @@ call :SetParam "EnablePME"                    EXACT 0
 call :SetParam "ULPMode"                      EXACT 0
 call :SetParam "SipsEnabled"                  EXACT 0
 call :SetParam "ReduceSpeedOnPowerDown"       EXACT 0
-call :SetParam "ITR"                          EXACT 0
 goto :eof
 
 
 :: SetParam keyword mode [value]
 ::   EXACT v  set to v if the driver allows it
 ::   MIN      lowest allowed value
+::   MAX      highest allowed value
 ::   CAP v    highest allowed value, capped at v
 :: Missing keywords are skipped (NIC-specific detection).
 :SetParam
@@ -89,6 +91,9 @@ for /f "tokens=3" %%m in ('reg query "%FP%" /v max 2^>nul ^| findstr /i "REG_SZ"
 if /i "!MODE!"=="MIN" (
 	if not defined PMIN goto :eof
 	set "VAL=!PMIN!"
+) else if /i "!MODE!"=="MAX" (
+	if not defined PMAX goto :eof
+	set "VAL=!PMAX!"
 ) else (
 	set "VAL=!TV!"
 	if defined PMIN if !VAL! LSS !PMIN! (
