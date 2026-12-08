@@ -60,10 +60,18 @@ $mmcssService = 'HKLM:\SYSTEM\CurrentControlSet\Services\MMCSS'
 $systemProfile = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'
 $mmcssStart = (Get-ItemProperty -Path $mmcssService -Name 'Start').Start
 $mmcssResponsiveness = (Get-ItemProperty -Path $systemProfile -Name 'SystemResponsiveness').SystemResponsiveness
-if ($mmcssStart -eq 4 -and $mmcssResponsiveness -eq 100) {
+$mmcssRestored = $false
+# 1.8 set both values together, but a later tweak may have changed only one.
+if ($mmcssStart -eq 4) {
     Set-ItemProperty -Path $mmcssService -Name 'Start' -Value 2 -Type DWord
+    $mmcssRestored = $true
+}
+if ($mmcssResponsiveness -eq 100) {
     Set-ItemProperty -Path $systemProfile -Name 'SystemResponsiveness' -Value 20 -Type DWord
     Set-ItemProperty -Path $systemProfile -Name 'NetworkThrottlingIndex' -Value 10 -Type DWord
+    $mmcssRestored = $true
+}
+if ($mmcssRestored) {
     $taskDefaults = @{
         'Audio' = @{ Priority = 6; Category = 'Medium' }
         'Playback' = @{ Priority = 3; Category = 'Medium' }

@@ -234,11 +234,12 @@ if ($Chrome) {
 # https://learn.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist
 $legacyArgs = '/q /norestart'
 $modernArgs = "/install /quiet /norestart"
+# Third item: $true when the package must be extracted and its MSIs installed.
 
 $vcredists = [ordered]@{
     # 2005 - version 8.0.50727.6195 (MSI 8.0.61000/8.0.61001) SP1
-    "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x64.exe"       = @("2005-x64", "/c /q /t:")
-    "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x86.exe"       = @("2005-x86", "/c /q /t:")
+    "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x64.exe"       = @("2005-x64", "/c /q /t:", $true)
+    "https://download.microsoft.com/download/8/B/4/8B42259F-5D70-43F4-AC2E-4B208FD8D66A/vcredist_x86.exe"       = @("2005-x86", "/c /q /t:", $true)
     # 2008 - version 9.0.30729.6161 (EXE 9.0.30729.5677) SP1
     # The 2008 MSI requires Setup.exe; run the bootstrap directly instead of extracting it.
     "https://download.microsoft.com/download/5/D/8/5D8C65CB-C849-4025-8E95-C3966CAFD8AE/vcredist_x64.exe"       = @("2008-x64", $legacyArgs)
@@ -260,6 +261,7 @@ $vcredists = [ordered]@{
 foreach ($a in $vcredists.GetEnumerator()) {
     $vcName = $a.Value[0]
     $vcArgs = $a.Value[1]
+    $vcExtract = [bool]$a.Value[2]
     $vcUrl = $a.Name
     $vcExePath = "$tempDir\vcredist-$vcName.exe"
 
@@ -269,7 +271,7 @@ foreach ($a in $vcredists.GetEnumerator()) {
         continue
     }
 
-    if ($vcArgs -match ":") {
+    if ($vcExtract) {
         $msiDir = "$tempDir\vcredist-$vcName"
         Start-Process -FilePath $vcExePath -ArgumentList "$vcArgs`"$msiDir`"" -Wait -WindowStyle Hidden
 
