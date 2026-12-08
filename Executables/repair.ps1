@@ -27,6 +27,14 @@ $nicClass = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BF
 Get-ChildItem $nicClass | ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name 'PnPCapabilities' }
 Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\NDIS\Parameters' -Name 'DefaultPnPCapabilities'
 
+# 3b. 1.8 forced ITR=0 and capped transmit buffers at 512
+Get-ChildItem $nicClass | ForEach-Object {
+    $props = Get-ItemProperty -Path $_.PSPath
+    if (-not $props.DriverDesc -or $props.DriverDesc -match $virtual) { return }
+    if ($props.ITR -eq 0) { Remove-ItemProperty -Path $_.PSPath -Name 'ITR' }
+    if ($props.'*TransmitBuffers' -eq 512) { Remove-ItemProperty -Path $_.PSPath -Name '*TransmitBuffers' }
+}
+
 # 4. a runtime that was never installed has to come back from Microsoft
 $webview = "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application"
 if (-not (Test-Path $webview) -or -not (Get-ChildItem $webview)) {
@@ -45,4 +53,35 @@ $textInputDll = Join-Path $env:SystemRoot 'System32\TabSvc.dll'
 $current = (Get-ItemProperty -Path $textInput -Name 'ServiceDll').ServiceDll
 if ($current -match 'MSCTF\.DLL$' -and (Test-Path -LiteralPath $textInputDll)) {
     Set-ItemProperty -Path $textInput -Name 'ServiceDll' -Value $textInputDll -Type ExpandString
+}
+
+# 6. 1.8 disabled MMCSS on NetAdapterCx adapters and lowered audio task priority
+$mmcssService = 'HKLM:\SYSTEM\CurrentControlSet\Services\MMCSS'
+$systemProfile = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'
+$mmcssStart = (Get-ItemProperty -Path $mmcssService -Name 'Start').Start
+$mmcssResponsiveness = (Get-ItemProperty -Path $systemProfile -Name 'SystemResponsiveness').SystemResponsiveness
+if ($mmcssStart -eq 4 -and $mmcssResponsiveness -eq 100) {
+    Set-ItemProperty -Path $mmcssService -Name 'Start' -Value 2 -Type DWord
+    Set-ItemProperty -Path $systemProfile -Name 'SystemResponsiveness' -Value 20 -Type DWord
+    Set-ItemProperty -Path $systemProfile -Name 'NetworkThrottlingIndex' -Value 10 -Type DWord
+    $taskDefaults = @{
+        'Audio' = @{ Priority = 6; Category = 'Medium' }
+        'Playback' = @{ Priority = 3; Category = 'Medium' }
+        'Pro Audio' = @{ Priority = 1; Category = 'High' }
+    }
+    foreach ($task in $taskDefaults.Keys) {
+        $taskPath = Join-Path $systemProfile "Tasks\$task"
+        $state = Get-ItemProperty -Path $taskPath
+        if ($state.Priority -eq 1) {
+            Set-ItemProperty -Path $taskPath -Name 'Priority' -Value $taskDefaults[$task].Priority -Type DWord
+        }
+        if ($state.'Scheduling Category' -ne $taskDefaults[$task].Category) {
+            Set-ItemProperty -Path $taskPath -Name 'Scheduling Category' -Value $taskDefaults[$task].Category -Type String
+        }
+        if ($state.'Priority When Yielded' -eq 1) {
+            Remove-ItemProperty -Path $taskPath -Name 'Priority When Yielded'
+        }
+    }
+    Start-Service -Name 'MMCSS'
+    Write-Output 'Restored legacy MMCSS settings.'
 }
