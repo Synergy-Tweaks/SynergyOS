@@ -24,7 +24,8 @@ actions:
       wait: false
       errorAction: Ignore
       command: >-
-        if (!(Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
+        $session = (Get-Process -Id $PID).SessionId;
+        if (!(Get-Process explorer -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq $session })) { Start-Process explorer.exe }
 
  # Onedrive
  - !status: {status: 'Removing OneDrive'}

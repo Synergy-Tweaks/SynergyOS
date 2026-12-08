@@ -234,6 +234,13 @@ if ($Chrome) {
 # https://learn.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist
 $legacyArgs = '/q /norestart'
 $modernArgs = "/install /quiet /norestart"
+# 0/3010/1641 are success; 1638 means a newer runtime is already installed.
+function Test-VcInstallExitCode {
+    param([int]$Code, [string]$Name)
+    if ($Code -in 0, 3010, 1641, 1638) { return $true }
+    Write-Error "Visual C++ Runtime $Name failed (exit $Code)."
+    return $false
+}
 # Third item: $true when the package must be extracted and its MSIs installed.
 
 $vcredists = [ordered]@{
@@ -273,7 +280,11 @@ foreach ($a in $vcredists.GetEnumerator()) {
 
     if ($vcExtract) {
         $msiDir = "$tempDir\vcredist-$vcName"
-        Start-Process -FilePath $vcExePath -ArgumentList "$vcArgs`"$msiDir`"" -Wait -WindowStyle Hidden
+        $extract = Start-Process -FilePath $vcExePath -ArgumentList "$vcArgs`"$msiDir`"" -Wait -WindowStyle Hidden -PassThru
+        if ($extract.ExitCode -ne 0) {
+            Write-Error "Failed to extract MSI for $vcName (exit $($extract.ExitCode))."
+            continue
+        }
 
         $msiPaths = (Get-ChildItem -Path $msiDir -Filter *.msi -EA 0).FullName
         if (!$msiPaths) {
@@ -281,12 +292,18 @@ foreach ($a in $vcredists.GetEnumerator()) {
         }
         else {
             $msiPaths | ForEach-Object {
-                Start-Process -FilePath "msiexec.exe" -ArgumentList "/log `"$msiDir\logfile.log`" /i `"$_`" $msiArgs" -WindowStyle Hidden -Wait
+                $msi = Start-Process -FilePath "msiexec.exe" -ArgumentList "/log `"$msiDir\logfile.log`" /i `"$_`" $msiArgs" -WindowStyle Hidden -Wait -PassThru
+                if (!(Test-VcInstallExitCode -Code $msi.ExitCode -Name $vcName)) {
+                    Write-Output "Visual C++ Runtime $vcName failed, continuing."
+                }
             }
         }
     }
     else {
-        Start-Process -FilePath $vcExePath -ArgumentList $vcArgs -Wait -WindowStyle Hidden
+        $vc = Start-Process -FilePath $vcExePath -ArgumentList $vcArgs -Wait -WindowStyle Hidden -PassThru
+        if (!(Test-VcInstallExitCode -Code $vc.ExitCode -Name $vcName)) {
+            Write-Output "Visual C++ Runtime $vcName failed, continuing."
+        }
     }
 }
 

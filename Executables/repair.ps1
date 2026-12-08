@@ -22,18 +22,16 @@ Get-NetAdapter -Physical | Where-Object { $_.InterfaceDescription -notmatch $vir
 Enable-NetAdapterBinding -Name '*' -ComponentID ms_lldp, ms_lltdio, ms_implat, ms_rspndr
 Set-NetOffloadGlobalSetting -ReceiveSegmentCoalescing Enabled -PacketCoalescingFilter Enabled
 
-# 3. PnP override that stopped Windows from power managing the adapter
+# 3. PnP override and 1.8 NIC values that need to return to driver defaults
 $nicClass = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}'
-Get-ChildItem $nicClass | ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name 'PnPCapabilities' }
-Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\NDIS\Parameters' -Name 'DefaultPnPCapabilities'
-
-# 3b. 1.8 forced ITR=0 and capped transmit buffers at 512
 Get-ChildItem $nicClass | ForEach-Object {
+    Remove-ItemProperty -Path $_.PSPath -Name 'PnPCapabilities'
     $props = Get-ItemProperty -Path $_.PSPath
     if (-not $props.DriverDesc -or $props.DriverDesc -match $virtual) { return }
     if ($props.ITR -eq 0) { Remove-ItemProperty -Path $_.PSPath -Name 'ITR' }
     if ($props.'*TransmitBuffers' -eq 512) { Remove-ItemProperty -Path $_.PSPath -Name '*TransmitBuffers' }
 }
+Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\NDIS\Parameters' -Name 'DefaultPnPCapabilities'
 
 # 4. a runtime that was never installed has to come back from Microsoft
 $webview = "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application"
@@ -80,10 +78,11 @@ if ($mmcssRestored) {
     foreach ($task in $taskDefaults.Keys) {
         $taskPath = Join-Path $systemProfile "Tasks\$task"
         $state = Get-ItemProperty -Path $taskPath
+        if (-not $state) { continue }
         if ($state.Priority -eq 1) {
             Set-ItemProperty -Path $taskPath -Name 'Priority' -Value $taskDefaults[$task].Priority -Type DWord
         }
-        if ($state.'Scheduling Category' -ne $taskDefaults[$task].Category) {
+        if ($state.'Scheduling Category' -eq 'Medium') {
             Set-ItemProperty -Path $taskPath -Name 'Scheduling Category' -Value $taskDefaults[$task].Category -Type String
         }
         if ($state.'Priority When Yielded' -eq 1) {
