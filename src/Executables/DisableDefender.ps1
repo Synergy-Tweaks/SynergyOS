@@ -39,5 +39,14 @@ function ProcessCab($cabPath) {
 	return $true
 }
 
-ProcessCab $CabPath
+$installed = ProcessCab $CabPath
+if ($installed) {
+	# the package only takes effect at the next boot; clean the leftovers then
+	$cleanup = "$env:SystemRoot\SOSDefenderCleanup.ps1"
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DefenderCleanup.ps1') -Destination $cleanup -Force
+	$action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$cleanup`""
+	$trigger = New-ScheduledTaskTrigger -AtStartup
+	$principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+	Register-ScheduledTask -TaskName 'SOSDefenderCleanup' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
+}
 Write-Host "Completed!" -ForegroundColor Green
