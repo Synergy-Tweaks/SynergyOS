@@ -11,6 +11,7 @@ actions:
  - !writeStatus {status: "Copying Files"}
  - !cmd: {exeDir: true, command: 'xcopy "Windows" "%windir%" /E /I /Y', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'xcopy "SOS" "%systemdrive%\SOS" /E /I /Y', wait: true, oobe: true}
+ - !cmd: {exeDir: true, command: 'copy /Y "netfix.bat" "%systemdrive%\SOS\netfix.bat"', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'xcopy "User Account Pictures" "%ProgramData%\Microsoft\User Account Pictures" /E /I /Y', wait: true, oobe: true}
 
  - !writeStatus {status: "Disabling Windows Defender"}
@@ -88,6 +89,11 @@ actions:
   
  - !writeStatus {status: "Disabling Services"}
  - !task {path: 'Tasks\services.yml'}
+
+  # 1.8 could leave a machine without DNS, bindings or adapters. Run after services so the
+  # restored Spooler/PrintNotify/network services are not disabled again by services.yml.
+ - !writeStatus {status: "Repairing Network"}
+ - !cmd: {command: '"netfix.bat" /quiet', runas: currentUserElevated, exeDir: true, wait: true}
 
  - !writeStatus {status: "Configuring Visuals"}
  - !cmd: {command: '"visuals.bat"', runas: currentUserElevated, exeDir: true, wait: true, oobe: true} 
