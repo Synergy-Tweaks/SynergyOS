@@ -20,7 +20,7 @@ jobs:
       - name: Validate playbook.conf version
         shell: powershell
         run: |
-          [xml]$playbook = Get-Content -Raw -LiteralPath playbook.conf
+          [xml]$playbook = Get-Content -Raw -LiteralPath src/playbook.conf
           $version = [string]$playbook.Playbook.Version
           if ([string]::IsNullOrWhiteSpace($version)) {
             throw 'playbook.conf: <Version> is missing or empty.'

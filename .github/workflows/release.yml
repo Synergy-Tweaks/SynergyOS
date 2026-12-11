@@ -18,9 +18,9 @@ jobs:
         id: version
         shell: bash
         run: |
-          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' playbook.conf | head -n 1)"
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/playbook.conf | head -n 1)"
           if [ -z "$version" ]; then
-            echo "::error::Could not read <Version> from playbook.conf"
+            echo "::error::Could not read <Version> from src/playbook.conf"
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -30,9 +30,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y p7zip-full
-          7z a -t7z -mx=9 -mhe=on -pmalte SynergyOS.apbx \
-            .github Configuration docs Executables Images \
-            playbook.conf playbook.png readme.md
+          # The playbook lives in src/ now, but the archive keeps the old layout:
+          # playbook.conf, Executables/ and Images/ at the root of the .apbx.
+          mkdir staging
+          cp -a src/. docs readme.md .github staging/
+          cd staging
+          7z a -t7z -mx=9 -mhe=on -pmalte ../SynergyOS.apbx $(ls -A)
+          cd ..
 
       - name: Create checksums
         shell: bash
