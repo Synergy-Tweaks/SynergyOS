@@ -1,11 +1,4 @@
 @echo off
-for %%z in (
-    Spooler
-    PrintNotify
-    Fax
-    PrintWorkflowUserSvc
-) do (
-Reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\%%z" /v "Start" /t REG_DWORD /d "2" /f 
-) >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Printing.ps1" -Mode Enable
 echo Please Restart Your Computer to Apply
 pause
