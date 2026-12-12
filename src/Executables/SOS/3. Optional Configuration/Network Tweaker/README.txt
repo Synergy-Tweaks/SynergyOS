@@ -1,5 +1,8 @@
 SynergyOS Network Tweaker
 
+NIC tuning now lives in the separate Kwanteks NIC Tweaker app. Open the
+shortcut below, install it where you want, and use it instead of the playbook.
+
 Network + Language Fix.bat
   All-in-one: MMCSS defaults, TextInputManagementService DLL, ctfmon startup,
   taskbar language indicator, and Win+Space. Run as administrator, then sign
@@ -12,9 +15,5 @@ Network Check.bat
   Read-only diagnostics. Writes Network-Check.txt to the current desktop.
   Run as administrator for the event-log section.
 
-Network Fix.bat
-  Adapter-specific EEE/power/WOL fix. Defaults to the adapter named Ethernet;
-  pass another name as the first argument. Restarts the adapter.
-
 Kwanteks NIC Tweaker.url
-  External NIC tuning guide.
+  External NIC tuning app (https://github.com/kwanteks/nic-tweaker).
