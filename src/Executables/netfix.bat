@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 title SynergyOS Network Fix
 
-:: repair.ps1 calls this with /quiet so the playbook never waits for a keypress.
+:: custom.yml runs this with /quiet so the playbook never waits for a keypress.
 set "QUIET="
 if /i "%~1"=="/quiet" set "QUIET=1"
 
