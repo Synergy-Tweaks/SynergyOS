@@ -17,9 +17,13 @@ function Set-DesktopWallpaper {
         return
     }
 
-    Get-ChildItem -Path "Registry::HKU" | ForEach-Object {
+    Get-ChildItem -Path "Registry::HKU" -ErrorAction SilentlyContinue | ForEach-Object {
         $userKey = $_.Name
-        [microsoft.win32.registry]::SetValue("$userKey\Control Panel\Desktop", "WallPaper", $imagePath, [Microsoft.Win32.RegistryValueKind]::String)
+        try {
+            [microsoft.win32.registry]::SetValue("$userKey\Control Panel\Desktop", "WallPaper", $imagePath, [Microsoft.Win32.RegistryValueKind]::String)
+        } catch {
+            # System hives like .DEFAULT are write-protected; skip them and keep going.
+        }
     }
     
     $setwallpapersrc = @"

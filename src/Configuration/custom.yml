@@ -97,6 +97,7 @@ actions:
 
  - !writeStatus {status: "Configuring Visuals"}
  - !cmd: {command: '"visuals.bat"', runas: currentUserElevated, exeDir: true, wait: true, oobe: true} 
+ - !powerShell: {command: '.\FirstLogon.ps1', exeDir: true, wait: true, oobe: true, errorAction: Ignore}
 
  - !writeStatus {status: "Optimizing PowerShell"}
  - !run:
