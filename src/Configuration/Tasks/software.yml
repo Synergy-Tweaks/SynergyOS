@@ -54,7 +54,19 @@ actions:
       option: 'browser-chrome'
       runas: currentUserElevated
       oobe: true
-  # !download defaults to injection (offline cache); !cmd installs run at OOBE / live run
+
+  # RustDesk (optional)
+  - !status: {status: 'Installing RustDesk', option: 'rustdesk'}
+  - !powerShell:
+      command: '.\SOFTWARE.ps1 -RustDesk'
+      exeDir: true
+      wait: true
+      weight: 100
+      option: 'rustdesk'
+      runas: currentUserElevated
+      oobe: true
+
+# !download defaults to injection (offline cache); !cmd installs run at OOBE / live run
   - !status: {status: 'Installing .NET 8 Desktop Runtime'}
   - !download: {url: 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe', destination: '%temp%\dotnet8_desktop_x64.exe', overwrite: true, package: 'dotnet'}
   - !download: {url: 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x86.exe', destination: '%temp%\dotnet8_desktop_x86.exe', overwrite: true, package: 'dotnet'}

@@ -2,7 +2,8 @@ param (
     [switch]$Chrome,
     [switch]$Brave,
     [switch]$Firefox,
-    [switch]$SynToolkit
+    [switch]$SynToolkit,
+    [switch]$RustDesk
 )
 
 # ----------------------------------------------------------------------------------------------------------- #
@@ -221,6 +222,22 @@ if ($Chrome) {
 
     Write-Output "Installing Google Chrome..."
     Start-Process -FilePath "msiexec.exe" -ArgumentList "/i `"$tempDir\chrome.msi`" /qn /norestart" -WindowStyle Hidden -Wait
+
+    Remove-TempDirectory
+    exit
+}
+
+# RustDesk
+if ($RustDesk) {
+    Write-Output "Downloading RustDesk..."
+    if (!(Get-RemoteFile -Url "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi" `
+                         -Path "$tempDir\rustdesk.msi" -Name "RustDesk")) {
+        Remove-TempDirectory
+        exit 1
+    }
+
+    Write-Output "Installing RustDesk..."
+    Start-Process -FilePath "msiexec.exe" -ArgumentList "/i `"$tempDir\rustdesk.msi`" /qn /norestart" -WindowStyle Hidden -Wait
 
     Remove-TempDirectory
     exit
