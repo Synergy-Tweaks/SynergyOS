@@ -55,14 +55,25 @@ actions:
       runas: currentUserElevated
       oobe: true
 
-  # RustDesk (optional)
-  - !status: {status: 'Installing RustDesk', option: 'rustdesk'}
+  # RustyFiles (optional — Customization page)
+  - !status: {status: 'Installing RustyFiles', option: 'rustyfiles'}
   - !powerShell:
-      command: '.\SOFTWARE.ps1 -RustDesk'
+      command: '.\SOFTWARE.ps1 -RustyFiles'
       exeDir: true
       wait: true
       weight: 100
-      option: 'rustdesk'
+      option: 'rustyfiles'
+      runas: currentUserElevated
+      oobe: true
+
+  # Windhawk (optional — Customization page)
+  - !status: {status: 'Installing Windhawk', option: 'windhawk'}
+  - !powerShell:
+      command: '.\SOFTWARE.ps1 -Windhawk'
+      exeDir: true
+      wait: true
+      weight: 100
+      option: 'windhawk'
       runas: currentUserElevated
       oobe: true
 

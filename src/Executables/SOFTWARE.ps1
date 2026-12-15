@@ -3,7 +3,8 @@ param (
     [switch]$Brave,
     [switch]$Firefox,
     [switch]$SynToolkit,
-    [switch]$RustDesk
+    [switch]$RustyFiles,
+    [switch]$Windhawk
 )
 
 # ----------------------------------------------------------------------------------------------------------- #
@@ -130,6 +131,74 @@ function Get-LatestSynToolkitInstaller {
     return $null
 }
 
+# Resolve the latest GitHub release asset by name regex (skips drafts/prereleases via /releases/latest).
+function Get-LatestGitHubReleaseAsset {
+    param(
+        [Parameter(Mandatory = $true)][string]$OwnerRepo,
+        [Parameter(Mandatory = $true)][string]$AssetNameRegex,
+        [Parameter(Mandatory = $true)][string]$MetadataPath,
+        [Parameter(Mandatory = $true)][string]$DisplayName
+    )
+
+    $script:GitHubReleaseFailureReason = $null
+    $releaseApiUrl = "https://api.github.com/repos/$OwnerRepo/releases/latest"
+    if (!(Get-RemoteFile -Url $releaseApiUrl -Path $MetadataPath -Name "$DisplayName release metadata")) {
+        $script:GitHubReleaseFailureReason = 'release metadata could not be downloaded'
+        return $null
+    }
+
+    try {
+        $release = Get-Content -LiteralPath $MetadataPath -Raw | ConvertFrom-Json -ErrorAction Stop
+    }
+    catch {
+        $script:GitHubReleaseFailureReason = 'release metadata could not be read'
+        Write-Error "$DisplayName release metadata could not be read."
+        return $null
+    }
+
+    if ($release.prerelease -or $release.draft) {
+        $script:GitHubReleaseFailureReason = 'latest release is a draft or prerelease'
+        Write-Error "$DisplayName latest release is a draft or prerelease."
+        return $null
+    }
+
+    $assets = @($release.assets | Where-Object { $_.name -match $AssetNameRegex })
+    if ($assets.Count -ne 1) {
+        $script:GitHubReleaseFailureReason = "no unique asset matching '$AssetNameRegex' was found"
+        Write-Error "$DisplayName release did not contain a unique asset matching '$AssetNameRegex'."
+        return $null
+    }
+
+    $asset = $assets[0]
+    try {
+        $downloadUri = [Uri]$asset.browser_download_url
+    }
+    catch {
+        $script:GitHubReleaseFailureReason = 'asset download URL is invalid'
+        Write-Error "$DisplayName asset download URL is invalid."
+        return $null
+    }
+
+    if (($downloadUri.Scheme -ne 'https') -or ($downloadUri.Host -ne 'github.com')) {
+        $script:GitHubReleaseFailureReason = 'asset download URL is not a github.com HTTPS link'
+        Write-Error "$DisplayName asset download URL is not a github.com HTTPS link."
+        return $null
+    }
+
+    $sha256 = $null
+    $digestMatch = [regex]::Match([string]$asset.digest, '^sha256:([A-Fa-f0-9]{64})$')
+    if ($digestMatch.Success) {
+        $sha256 = $digestMatch.Groups[1].Value.ToUpperInvariant()
+    }
+
+    return [PSCustomObject]@{
+        Version  = [string]$release.tag_name
+        Url      = $downloadUri.AbsoluteUri
+        FileName = [string]$asset.name
+        Sha256   = $sha256
+    }
+}
+
 $tempDir = Join-Path -Path $env:TEMP -ChildPath ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 Push-Location $tempDir
@@ -227,17 +296,54 @@ if ($Chrome) {
     exit
 }
 
-# RustDesk
-if ($RustDesk) {
-    Write-Output "Downloading RustDesk..."
-    if (!(Get-RemoteFile -Url "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi" `
-                         -Path "$tempDir\rustdesk.msi" -Name "RustDesk")) {
+# RustyFiles (Velopack Setup.exe — per-user, silent with --silent)
+# https://github.com/gelenmedya/rustyfiles
+if ($RustyFiles) {
+    $rustyFilesAssetRegex = if ($arm) { '^rustyfiles-win-arm64-Setup\.exe$' } else { '^rustyfiles-win-Setup\.exe$' }
+    $rustyFilesInstaller = Get-LatestGitHubReleaseAsset -OwnerRepo 'gelenmedya/rustyfiles' -AssetNameRegex $rustyFilesAssetRegex `
+        -MetadataPath "$tempDir\rustyfiles-release.json" -DisplayName 'RustyFiles'
+    if (!$rustyFilesInstaller) {
+        Write-Output "RustyFiles was NOT installed: $script:GitHubReleaseFailureReason. Install it manually: https://github.com/gelenmedya/rustyfiles/releases/latest"
         Remove-TempDirectory
         exit 1
     }
 
-    Write-Output "Installing RustDesk..."
-    Start-Process -FilePath "msiexec.exe" -ArgumentList "/i `"$tempDir\rustdesk.msi`" /qn /norestart" -WindowStyle Hidden -Wait
+    $rustyFilesInstallerPath = Join-Path $tempDir $rustyFilesInstaller.FileName
+    Write-Output "Downloading RustyFiles $($rustyFilesInstaller.Version)..."
+    if (!(Get-RemoteFile -Url $rustyFilesInstaller.Url -Path $rustyFilesInstallerPath -Name 'RustyFiles' -Sha256 $rustyFilesInstaller.Sha256)) {
+        Write-Output "RustyFiles was NOT installed: download or checksum verification failed. Install it manually: https://github.com/gelenmedya/rustyfiles/releases/latest"
+        Remove-TempDirectory
+        exit 1
+    }
+
+    Write-Output "Installing RustyFiles..."
+    Start-Process -FilePath $rustyFilesInstallerPath -ArgumentList '--silent' -WindowStyle Hidden -Wait
+
+    Remove-TempDirectory
+    exit
+}
+
+# Windhawk (NSIS — silent with /S /STANDARD)
+# https://github.com/ramensoftware/windhawk
+if ($Windhawk) {
+    $windhawkInstaller = Get-LatestGitHubReleaseAsset -OwnerRepo 'ramensoftware/windhawk' -AssetNameRegex '^windhawk_setup\.exe$' `
+        -MetadataPath "$tempDir\windhawk-release.json" -DisplayName 'Windhawk'
+    if (!$windhawkInstaller) {
+        Write-Output "Windhawk was NOT installed: $script:GitHubReleaseFailureReason. Install it manually: https://github.com/ramensoftware/windhawk/releases/latest"
+        Remove-TempDirectory
+        exit 1
+    }
+
+    $windhawkInstallerPath = Join-Path $tempDir $windhawkInstaller.FileName
+    Write-Output "Downloading Windhawk $($windhawkInstaller.Version)..."
+    if (!(Get-RemoteFile -Url $windhawkInstaller.Url -Path $windhawkInstallerPath -Name 'Windhawk' -Sha256 $windhawkInstaller.Sha256)) {
+        Write-Output "Windhawk was NOT installed: download or checksum verification failed. Install it manually: https://github.com/ramensoftware/windhawk/releases/latest"
+        Remove-TempDirectory
+        exit 1
+    }
+
+    Write-Output "Installing Windhawk..."
+    Start-Process -FilePath $windhawkInstallerPath -ArgumentList '/S /STANDARD' -WindowStyle Hidden -Wait
 
     Remove-TempDirectory
     exit
