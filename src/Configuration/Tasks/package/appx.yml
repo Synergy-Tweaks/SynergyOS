@@ -55,6 +55,12 @@ actions:
  - !appx: {name: '*Zune*', type: family}
  - !appx: {name: '*MicrosoftFamily*', type: family}
  - !appx: {name: '*Microsoft.StartExperiencesApp*', type: family}
+ - !appx: {name: '*Edge.GameAssist*', type: family}
+ - !appx: {name: '*Global.IrisService*', type: app}
+ - !appx: {name: '*Global.Accounts*', type: app}
+ - !appx: {name: '*Global.ValueBanner*', type: app}
+ - !appx: {name: '*Global.DesktopSpotlight*', type: app}
+ - !appx: {name: '*WindowsBackup*', type: app}
  - !appx: {name: '*CrossDeviceResume*', type: app}
  - !appx: {name: '*Client.CBS*', operation: clearCache}
  - !appx: {name: '*StartMenuExperienceHost*', operation: clearCache}
