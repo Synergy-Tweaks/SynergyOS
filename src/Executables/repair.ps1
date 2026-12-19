@@ -92,3 +92,17 @@ if ($mmcssRestored) {
     Start-Service -Name 'MMCSS'
     Write-Output 'Restored legacy MMCSS settings.'
 }
+
+# 7. 1.7 told Windows the disk write cache is battery backed (CacheIsPowerProtected), so
+# it skipped cache flushes and a power loss could corrupt data. 1.7 wrote it together with
+# UserWriteCacheSetting on every SCSI/NVMe disk, so only that pair is treated as ours.
+$scsi = 'HKLM:\SYSTEM\CurrentControlSet\Enum\SCSI'
+Get-ChildItem -Path $scsi -ErrorAction SilentlyContinue | ForEach-Object {
+    Get-ChildItem -Path $_.PSPath -ErrorAction SilentlyContinue | ForEach-Object {
+        $disk = Join-Path $_.PSPath 'Device Parameters\Disk'
+        $state = Get-ItemProperty -Path $disk -ErrorAction SilentlyContinue
+        if ($state -and $state.CacheIsPowerProtected -eq 1 -and $state.UserWriteCacheSetting -eq 1) {
+            Remove-ItemProperty -Path $disk -Name 'CacheIsPowerProtected'
+        }
+    }
+}
