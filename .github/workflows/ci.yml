@@ -57,6 +57,10 @@ jobs:
           if ($failed) { exit 1 }
           Write-Host "PowerShell syntax OK: $($files.Count) files"
 
+      - name: Validate policy guards
+        shell: powershell
+        run: .github/scripts/policy-check.ps1
+
       - name: Install PyYAML
         shell: pwsh
         run: python -m pip install --disable-pip-version-check pyyaml
