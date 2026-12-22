@@ -197,9 +197,6 @@ actions:
  - !writeStatus {status: "Disabling Xbox"}
  - !cmd: {command: '"xbox.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-xbox"}
 
- - !writeStatus {status: "Configuring MMCSS"}
- - !powerShell: {command: '.\mmcss.ps1', runas: trustedInstaller, exeDir: true, wait: true}
-  
  - !writeStatus {status: "Disabling Devices"}
  - !powerShell: {command: '.\devices.ps1', runas: trustedInstaller, exeDir: true, wait: true}
 
