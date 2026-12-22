@@ -10,22 +10,62 @@ on:
 permissions:
   contents: read
 
-jobs:
-  validate:
-    runs-on: windows-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
+# A newer push to the same PR makes the older run pointless. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 
-      - name: Validate playbook.conf version
-        shell: powershell
+jobs:
+  playbook:
+    name: Playbook content
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out scripts and config only
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .gitattributes
+            *.yml
+            *.yaml
+            *.conf
+            *.py
+            *.ps1
+            *.psm1
+            *.bat
+            *.cmd
+            *.reg
+
+      - name: Validate YAML, options, file references and registry data
         run: |
-          [xml]$playbook = Get-Content -Raw -LiteralPath src/playbook.conf
-          $version = [string]$playbook.Playbook.Version
-          if ([string]::IsNullOrWhiteSpace($version)) {
-            throw 'playbook.conf: <Version> is missing or empty.'
-          }
-          Write-Host "Playbook version: $version"
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --break-system-packages pyyaml
+          python3 .github/scripts/playbook-check.py
+
+  # Stays on Windows: the playbook runs under Windows PowerShell 5.1, and
+  # PowerShell 7 on Linux accepts syntax that 5.1 rejects.
+  scripts:
+    name: Windows scripts
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out scripts and config only
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .gitattributes
+            *.yml
+            *.yaml
+            *.conf
+            *.py
+            *.ps1
+            *.psm1
+            *.bat
+            *.cmd
+            *.reg
 
       - name: Validate PowerShell syntax
         shell: powershell
@@ -60,34 +100,3 @@ jobs:
       - name: Validate policy guards
         shell: powershell
         run: .github/scripts/policy-check.ps1
-
-      - name: Install PyYAML
-        shell: pwsh
-        run: python -m pip install --disable-pip-version-check pyyaml
-
-      - name: Validate YAML syntax
-        shell: python
-        run: |
-          from pathlib import Path
-          import yaml
-
-          class AmeLoader(yaml.SafeLoader):
-              pass
-
-          AmeLoader.add_multi_constructor("!", lambda loader, suffix, node: None)
-
-          files = sorted(
-              path for path in Path(".").rglob("*")
-              if path.is_file() and path.suffix.lower() in {".yml", ".yaml"} and ".git" not in path.parts
-          )
-          failed = False
-          for path in files:
-              try:
-                  with path.open("r", encoding="utf-8-sig") as handle:
-                      yaml.load(handle, Loader=AmeLoader)
-              except Exception as error:
-                  failed = True
-                  print(f"::error file={path.as_posix()}::{error}")
-          if failed:
-              raise SystemExit(1)
-          print(f"YAML syntax OK: {len(files)} files")
