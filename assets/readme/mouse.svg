@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Cursor movement follows hand movement in a straight line">
+<title>Cursor movement follows hand movement in a straight line</title>
+<defs>
+<linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#cfd8e6" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect width="640" height="340" rx="20"/></clipPath>
+</defs>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:21px;fill:#e8ebf0}
+.dim{fill:#8f97a5}
+</style>
+<g clip-path="url(#card)"><rect width="640" height="340" fill="#0b0c0f"/>
+<path d="M-40 330C180 330 380 250 700 20" fill="none" stroke="url(#silk)" stroke-width="46" opacity=".32"/>
+<path d="M-40 372C220 352 430 270 700 74" fill="none" stroke="url(#silk)" stroke-width="3"/>
+<path d="M70 38V280H600" fill="none" stroke="#4a505c" stroke-width="2"/>
+<path d="M70 280C240 262 330 210 400 40" fill="none" stroke="#8f97a5" stroke-width="3" stroke-dasharray="7 8"/>
+<path d="M70 280L560 62" fill="none" stroke="#4aa8ff" stroke-width="5" stroke-linecap="round"/>
+<text x="330" y="92" text-anchor="end" class="dim">Windows default</text>
+<text x="452" y="164" fill="#4aa8ff" style="fill:#7cc0ff">SynergyOS</text>
+<text x="600" y="314" text-anchor="end" class="dim">hand speed</text>
+<text transform="translate(48 40) rotate(-90)" text-anchor="end" class="dim">cursor speed</text></g>
+<rect x="1" y="1" width="638" height="338" rx="19" fill="none" stroke="#30343d" stroke-width="2"/>
+</svg>
