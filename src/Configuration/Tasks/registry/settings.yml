@@ -188,13 +188,13 @@ actions:
  # Disable-MMAgent needs SysMain startable (1058 when it is Disabled). 1.6 and 1.7 left SysMain Disabled on upgrades; fix the startup type only in that case.
  - !powerShell: {command: 'if ((Get-Service SysMain).StartType -eq "Disabled") { Set-Service SysMain -StartupType Automatic }; Disable-MMAgent -MemoryCompression', wait: true}
 
- - !writeStatus {status: "Disabling Mitigations"}
+ - !writeStatus {status: "Disabling Mitigations", option: "disable-mitigations"}
  - !cmd: {command: '"mitigations.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-mitigations"}
 
- - !writeStatus {status: "Disabling VBS"}
+ - !writeStatus {status: "Disabling VBS", option: "disable-vbs"}
  - !cmd: {command: '"vbs.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-vbs"}
 
- - !writeStatus {status: "Disabling Xbox"}
+ - !writeStatus {status: "Disabling Xbox", option: "disable-xbox"}
  - !cmd: {command: '"xbox.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-xbox"}
 
  - !writeStatus {status: "Disabling Devices"}
