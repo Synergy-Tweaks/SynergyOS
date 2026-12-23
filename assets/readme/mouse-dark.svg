@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Cursor speed follows hand speed in a straight line">
+<title>Cursor speed follows hand speed in a straight line</title>
+<defs>
+<linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cfd8e6" stop-opacity="0"/><stop offset=".55" stop-color="#cfd8e6" stop-opacity=".34"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect width="640" height="340" rx="20"/></clipPath>
+</defs>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:21px;fill:#e8ebf0}
+.dim{fill:#9aa2b0}.b{font-weight:600}
+.a{fill:#4aa8ff}.g{transform:translateX(230px)}.o{transform:translate(230px,241.3px)}.y{transform:translate(230px,208.8px)}
+.g{animation:g 6s linear infinite}@keyframes g{0%{transform:translateX(70.0px)}4.2%{transform:translateX(75.5px)}8.3%{transform:translateX(91.4px)}12.5%{transform:translateX(116.9px)}16.7%{transform:translateX(150.0px)}20.8%{transform:translateX(188.6px)}25%{transform:translateX(230.0px)}29.2%{transform:translateX(271.4px)}33.3%{transform:translateX(310.0px)}37.5%{transform:translateX(343.1px)}41.7%{transform:translateX(368.6px)}45.8%{transform:translateX(384.5px)}50%{transform:translateX(390.0px)}54.2%{transform:translateX(384.5px)}58.3%{transform:translateX(368.6px)}62.5%{transform:translateX(343.1px)}66.7%{transform:translateX(310.0px)}70.8%{transform:translateX(271.4px)}75%{transform:translateX(230.0px)}79.2%{transform:translateX(188.6px)}83.3%{transform:translateX(150.0px)}87.5%{transform:translateX(116.9px)}91.7%{transform:translateX(91.4px)}95.8%{transform:translateX(75.5px)}100%{transform:translateX(70.0px)}}
+.o{animation:o 6s linear infinite}@keyframes o{0%{transform:translate(70.0px,280.0px)}4.2%{transform:translate(75.5px,279.4px)}8.3%{transform:translate(91.4px,277.5px)}12.5%{transform:translate(116.9px,273.8px)}16.7%{transform:translate(150.0px,267.5px)}20.8%{transform:translate(188.6px,257.2px)}25%{transform:translate(230.0px,241.3px)}29.2%{transform:translate(271.4px,217.8px)}33.3%{transform:translate(310.0px,185.5px)}37.5%{transform:translate(343.1px,146.2px)}41.7%{transform:translate(368.6px,105.9px)}45.8%{transform:translate(384.5px,74.9px)}50%{transform:translate(390.0px,63.2px)}54.2%{transform:translate(384.5px,74.9px)}58.3%{transform:translate(368.6px,105.9px)}62.5%{transform:translate(343.1px,146.2px)}66.7%{transform:translate(310.0px,185.5px)}70.8%{transform:translate(271.4px,217.8px)}75%{transform:translate(230.0px,241.3px)}79.2%{transform:translate(188.6px,257.2px)}83.3%{transform:translate(150.0px,267.5px)}87.5%{transform:translate(116.9px,273.8px)}91.7%{transform:translate(91.4px,277.5px)}95.8%{transform:translate(75.5px,279.4px)}100%{transform:translate(70.0px,280.0px)}}
+.y{animation:y 6s linear infinite}@keyframes y{0%{transform:translate(70.0px,280.0px)}4.2%{transform:translate(75.5px,277.6px)}8.3%{transform:translate(91.4px,270.5px)}12.5%{transform:translate(116.9px,259.2px)}16.7%{transform:translate(150.0px,244.4px)}20.8%{transform:translate(188.6px,227.2px)}25%{transform:translate(230.0px,208.8px)}29.2%{transform:translate(271.4px,190.4px)}33.3%{transform:translate(310.0px,173.2px)}37.5%{transform:translate(343.1px,158.5px)}41.7%{transform:translate(368.6px,147.2px)}45.8%{transform:translate(384.5px,140.1px)}50%{transform:translate(390.0px,137.6px)}54.2%{transform:translate(384.5px,140.1px)}58.3%{transform:translate(368.6px,147.2px)}62.5%{transform:translate(343.1px,158.5px)}66.7%{transform:translate(310.0px,173.2px)}70.8%{transform:translate(271.4px,190.4px)}75%{transform:translate(230.0px,208.8px)}79.2%{transform:translate(188.6px,227.2px)}83.3%{transform:translate(150.0px,244.4px)}87.5%{transform:translate(116.9px,259.2px)}91.7%{transform:translate(91.4px,270.5px)}95.8%{transform:translate(75.5px,277.6px)}100%{transform:translate(70.0px,280.0px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#card)"><rect width="640" height="340" fill="#0b0c0f"/>
+<g fill="none" stroke="url(#silk)" transform="scale(1 1)"><path d="M-40 330C180 330 380 250 700 20" stroke-width="46" opacity=".32"/><path d="M-40 372C220 352 430 270 700 74" stroke-width="3"/></g>
+<path d="M70 38V280H600" fill="none" stroke="#30343d" stroke-width="2"/>
+<path d="M70 280C240 262 330 210 400 40" fill="none" stroke="#9aa2b0" stroke-width="3" stroke-dasharray="7 8"/>
+<path d="M70 280L560 62" stroke="#4aa8ff" stroke-width="5" stroke-linecap="round"/>
+<path class="g" d="M0 40V280" stroke="#e8ebf0" stroke-opacity=".28" stroke-width="2"/><circle class="o" r="8" fill="#9aa2b0"/><circle class="y" r="9" fill="#4aa8ff" stroke="#14171c" stroke-width="2"/>
+<text x="330" y="92" class="dim" text-anchor="end">Windows default</text><text x="452" y="172" class="a">SynergyOS</text><text x="600" y="314" class="dim" text-anchor="end">hand speed</text>
+<text transform="translate(48 40) rotate(-90)" text-anchor="end" class="dim">cursor speed</text>
+</g>
+<rect x="1" y="1" width="638" height="338" rx="19" fill="none" stroke="#30343d" stroke-width="2"/>
+</svg>

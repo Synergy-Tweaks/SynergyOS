@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="The SOS folder with scripts that switch features on and off">
+<title>The SOS folder with scripts that switch features on and off</title>
+<defs>
+<linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cfd8e6" stop-opacity="0"/><stop offset=".55" stop-color="#cfd8e6" stop-opacity=".34"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect width="640" height="340" rx="20"/></clipPath>
+</defs>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:19px;fill:#e8ebf0}
+.dim{fill:#9aa2b0}.b{font-weight:600}
+.q{opacity:0}.q1{opacity:1}.e{transform:translateY(38px)}
+.q0{animation:q0 15s ease-in-out infinite}@keyframes q0{0%,15.6667%{opacity:1}16.6667%,99%{opacity:0}100%{opacity:1}}
+.q1{animation:q1 15s ease-in-out infinite}@keyframes q1{0%,16.6667%{opacity:0}17.6667%,32.3333%{opacity:1}33.3333%,100%{opacity:0}}
+.q2{animation:q2 15s ease-in-out infinite}@keyframes q2{0%,33.3333%{opacity:0}34.3333%,49%{opacity:1}50%,100%{opacity:0}}
+.q3{animation:q3 15s ease-in-out infinite}@keyframes q3{0%,50%{opacity:0}51%,65.6667%{opacity:1}66.6667%,100%{opacity:0}}
+.q4{animation:q4 15s ease-in-out infinite}@keyframes q4{0%,66.6667%{opacity:0}67.6667%,82.3333%{opacity:1}83.3333%,100%{opacity:0}}
+.q5{animation:q5 15s ease-in-out infinite}@keyframes q5{0%,83.3333%{opacity:0}84.3333%,99%{opacity:1}100%,100%{opacity:0}}
+.e{animation:e 15s ease-in-out infinite}@keyframes e{0%,13.7%{transform:translateY(0px)}16.7%,30.3%{transform:translateY(38px)}33.3%,47%{transform:translateY(76px)}50%,63.7%{transform:translateY(114px)}66.7%,80.3%{transform:translateY(152px)}83.3%,97%{transform:translateY(190px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#card)"><rect width="640" height="340" fill="#0b0c0f"/>
+<g fill="none" stroke="url(#silk)" transform="scale(1 1)"><path d="M-40 330C180 330 380 250 700 20" stroke-width="46" opacity=".32"/><path d="M-40 372C220 352 430 270 700 74" stroke-width="3"/></g>
+<rect x="28" y="24" width="584" height="292" rx="12" fill="#14171c" stroke="#30343d"/>
+<text x="52" y="58"><tspan class="dim">SOS  ›</tspan>  2. Main Configuration</text><path d="M28 76H612M224 76V316" stroke="#30343d"/>
+<rect class="e" x="38" y="82" width="176" height="36" rx="7" fill="#23272f"/><path d="M50 92a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="107">Bluetooth</text><g class="q q0"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable Bluetooth (default).bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable Bluetooth.bat</text></g>
+<path d="M50 130a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="145">Print</text><g class="q q1"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable Print.bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable Print (Default).bat</text></g>
+<path d="M50 168a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="183">UAC</text><g class="q q2"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable UAC (default).bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable UAC.bat</text></g>
+<path d="M50 206a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="221">VBS</text><g class="q q3"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable VBS (default).bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable VBS.bat</text></g>
+<path d="M50 244a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="259">Wi-Fi</text><g class="q q4"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable WI-FI (default).bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable WIFI.bat</text></g>
+<path d="M50 282a4 4 0 0 1 4-4h8l5 4h13a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#c9d0db"/><text x="98" y="297">Xbox</text><g class="q q5"><rect x="246" y="98" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 107h10M252 114h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="119">Enable Xbox Services.bat</text><rect x="246" y="148" width="22" height="27" rx="4" fill="#1b1f26" stroke="#9aa2b0" stroke-width="2"/><path d="M252 157h10M252 164h7" stroke="#9aa2b0" stroke-width="2"/><text x="282" y="169">Disable Xbox Services.bat</text></g>
+
+</g>
+<rect x="1" y="1" width="638" height="338" rx="19" fill="none" stroke="#30343d" stroke-width="2"/>
+</svg>

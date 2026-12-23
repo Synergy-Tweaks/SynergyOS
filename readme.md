@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="SynergyOS" width="100%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.svg"><img src="assets/readme/banner-light.svg" width="100%" alt="SynergyOS"></picture>
 
 **A Windows 10 and 11 playbook for gaming.**<br>
 Less running in the background, less tracking, and the risky options are left to you.
@@ -20,20 +20,26 @@ SynergyOS is applied to a fresh Windows installation with [AME Wizard](https://a
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/services.svg" width="100%" alt="Names of Windows background services that SynergyOS disables, such as DiagTrack, WerSvc and MapsBroker"><br><b>Fewer background services</b><br>Disables services most gaming PCs don't use, along with preinstalled apps, OneDrive and Copilot.</td>
-<td width="50%" valign="top"><img src="assets/readme/mouse.svg" width="100%" alt="Illustration: with pointer acceleration the cursor speeds up as a curve; with SynergyOS it is a straight line"><br><b>Tuned for games</b><br>Turns off mouse acceleration, applies the SynergyOS power plan, and stops the Xbox button opening Game Bar.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/services-dark.svg"><img src="assets/readme/services-light.svg" width="100%" alt="Names of Windows background services that SynergyOS disables, such as DiagTrack, WerSvc and MapsBroker"></picture><br><b>Fewer background services</b><br>Disables services most gaming PCs don't use, along with preinstalled apps, OneDrive and Copilot.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/mouse-dark.svg"><img src="assets/readme/mouse-light.svg" width="100%" alt="Illustration: with pointer acceleration the cursor speeds up as a curve; with SynergyOS it is a straight line"></picture><br><b>Tuned for games</b><br>Turns off mouse acceleration, applies the SynergyOS power plan, and stops the Xbox button opening Game Bar.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/privacy.svg" width="100%" alt="Diagnostic data, advertising ID, Recall and Click to Do, web results in Start search and location, all switched off"><br><b>Less tracking</b><br>Turns off telemetry, ads, Recall, and web results in Start search.</td>
-<td width="50%" valign="top"><img src="assets/readme/desktop.svg" width="100%" alt="Right-click menu of a taskbar app with an End task entry"><br><b>A handier desktop</b><br>Adds End task to the taskbar, brings back the classic right-click menu, and shows file extensions.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/privacy-dark.svg"><img src="assets/readme/privacy-light.svg" width="100%" alt="Diagnostic data, advertising ID, Recall, web results in Start search and location switching from on to off"></picture><br><b>Less tracking</b><br>Turns off telemetry, ads, Recall, and web results in Start search.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/desktop-dark.svg"><img src="assets/readme/desktop-light.svg" width="100%" alt="A game is closed with End task from its taskbar menu"></picture><br><b>A handier desktop</b><br>Adds End task to the taskbar, brings back the classic right-click menu, and shows file extensions.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/choices.svg" width="100%" alt="Setup options for Defender, exploit mitigations and VBS, all unticked, with UAC kept on"><br><b>You decide on security</b><br>Defender, exploit mitigations, VBS and UAC stay on unless you choose otherwise.</td>
-<td width="50%" valign="top"><img src="assets/readme/sos.svg" width="100%" alt="The SOS folder with Print, Wi-Fi, Xbox, UAC and VBS folders and a script to enable printing"><br><b>Switches for later</b><br>The SOS shortcut on your desktop has scripts to turn printing, Wi-Fi, Xbox services and more on or off.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/choices-dark.svg"><img src="assets/readme/choices-light.svg" width="100%" alt="The pointer passes the setup options for Defender, exploit mitigations and VBS, leaves them unticked, and UAC stays on"></picture><br><b>You decide on security</b><br>Defender, exploit mitigations, VBS and UAC stay on unless you choose otherwise.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sos-dark.svg"><img src="assets/readme/sos-light.svg" width="100%" alt="Browsing the SOS folder, where each feature has a script to enable it and one to disable it"></picture><br><b>Switches for later</b><br>The SOS shortcut on your desktop has scripts to turn printing, Wi-Fi, Xbox services and more on or off.</td>
 </tr>
 </table>
 
+<sub>These are simplified animations, not recordings. The option names, status messages, service names and script names come from the playbook. <code>Game.exe</code> and the mouse graph are examples.</sub>
+
 ## Install
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/install-dark.svg"><img src="assets/readme/install-light.svg" width="100%" alt="Setup: Brave is selected, general tweaks and security options are shown with their default ticks, then the playbook is applied step by step"></picture>
+
+<sub>Shortened: two setup pages and many steps are left out, and a real installation takes much longer. AME Wizard looks different.</sub>
 
 You need a fresh Windows 10 or 11 installation (22H2 through 26H2, LTSC supported), an internet connection, a password on your Windows account, and no third-party antivirus. Keep laptops plugged in.
 
@@ -82,10 +88,21 @@ Pick up a bug or feature from [Issues](https://github.com/Synergy-Tweaks/Synergy
 
 <a href="https://github.com/Synergy-Tweaks/SynergyOS/graphs/contributors"><img src="https://contrib.rocks/image?repo=Synergy-Tweaks/SynergyOS&columns=18" alt="Avatars of all contributors"></a>
 
-## Credits and contact
+## Credits
 
-- **Lead developers:** Kwanteks, Bry1k and ~~Chr~~ (no longer working on this project)
-- **Framework:** [AME Wizard](https://amelabs.net) by Ameliorated
+SynergyOS is developed by Kwanteks and Bry1k. ~~Chr~~ is a former lead developer.
+
+| Project | What we took from it |
+| --- | --- |
+| [AME Wizard](https://amelabs.net) | The framework that runs this playbook |
+| [Privacy+](https://github.com/Ameliorated-LLC/privacy_plus) | Ideas for some of the privacy settings |
+| [Argus](https://github.com/Ray-lea/Argus) | Idea for this readme: one short animated scene per feature, in light and dark, with a still picture for reduced motion |
+| [SynToolkit](https://github.com/Synergy-Tweaks/SynToolkit) | Idea for this readme: feature cards that show the real interface, a note on what the pictures show, and this credits table |
+
+The readme images are our own. No text, images, icons or code were copied from Argus or SynToolkit. The banner is the SynergyOS wallpaper, and [`build.py`](assets/readme/build.py) draws the rest.
+
+## Contact
+
 - **Community:** [Discord](https://dsc.gg/kwanteks) · [YouTube](https://youtube.com/@kwanteks) · [Discussions](https://github.com/Synergy-Tweaks/SynergyOS/discussions)
 - **Business email:** khanwbizz@gmail.com
 
