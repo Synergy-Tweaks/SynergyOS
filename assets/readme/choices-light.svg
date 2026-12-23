@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Setup options that lower security, all unticked">
+<title>Setup options that lower security, all unticked</title>
+<defs>
+<linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7f8ea6" stop-opacity="0"/><stop offset=".55" stop-color="#7f8ea6" stop-opacity=".3"/><stop offset="1" stop-color="#7f8ea6" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect width="640" height="340" rx="20"/></clipPath>
+</defs>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:19px;fill:#1b1f27}
+.dim{fill:#5a6372}.b{font-weight:600}
+.v{opacity:0}.c{transform:translate(330px,252px)}
+.v0{animation:v0 10s ease-in-out infinite}@keyframes v0{0%,27%{opacity:0}28.5%,39%{opacity:1}40.5%,100%{opacity:0}}
+.v1{animation:v1 10s ease-in-out infinite}@keyframes v1{0%,42%{opacity:0}43.5%,54%{opacity:1}55.5%,100%{opacity:0}}
+.v2{animation:v2 10s ease-in-out infinite}@keyframes v2{0%,57%{opacity:0}58.5%,69%{opacity:1}70.5%,100%{opacity:0}}
+.c{animation:c 10s ease-in-out infinite}@keyframes c{0%,20%{transform:translate(330px,252px)}29%,39%{transform:translate(560px,100px)}44%,54%{transform:translate(560px,146px)}59%,69%{transform:translate(560px,192px)}82%,100%{transform:translate(330px,252px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#card)"><rect width="640" height="340" fill="#f6f7f9"/>
+<g fill="none" stroke="url(#silk)" transform="scale(1 1)"><path d="M-40 330C180 330 380 250 700 20" stroke-width="46" opacity=".32"/><path d="M-40 372C220 352 430 270 700 74" stroke-width="3"/></g>
+<text x="40" y="52" class="b">These options weaken Windows security.</text><path d="M40 74H600" stroke="#d3d8e0"/><rect class="v v0" x="28" y="87" width="584" height="40" rx="8" fill="#e9eef5"/><rect x="41" y="95" width="24" height="24" rx="5" fill="none" stroke="#5a6372" stroke-width="2"/><text x="82" y="114">Disable Defender (reduces security, permanent)</text><rect class="v v1" x="28" y="133" width="584" height="40" rx="8" fill="#e9eef5"/><rect x="41" y="141" width="24" height="24" rx="5" fill="none" stroke="#5a6372" stroke-width="2"/><text x="82" y="160">Disable Exploit Mitigations (reduces security / reversible)</text><rect class="v v2" x="28" y="179" width="584" height="40" rx="8" fill="#e9eef5"/><rect x="41" y="187" width="24" height="24" rx="5" fill="none" stroke="#5a6372" stroke-width="2"/><text x="82" y="206">Disable VBS / HVCI (reduces security / reversible)</text><path d="M40 236H600" stroke="#d3d8e0"/><circle cx="53" cy="263" r="12" fill="none" stroke="#0b6fd1" stroke-width="2"/><circle cx="53" cy="263" r="6" fill="#0b6fd1"/><text x="82" y="270">Enable UAC (recommended)</text><circle cx="53" cy="303" r="12" fill="none" stroke="#5a6372" stroke-width="2"/><text x="82" y="310">Disable UAC (reduces security)</text><path class="c" d="M0 0v30l8-7 6 13 6-3-6-12h11z" fill="#fff" stroke="#0b0c0f" stroke-width="1.5"/>
+</g>
+<rect x="1" y="1" width="638" height="338" rx="19" fill="none" stroke="#d3d8e0" stroke-width="2"/>
+</svg>

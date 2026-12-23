@@ -8,7 +8,7 @@
 | `Executables/` | Scripts and payloads used by the playbook. AME runs commands from this directory (`exeDir: true`). |
 | `Images/` | Icons used by `playbook.conf` feature pages and the release package. |
 | `docs/` | Public documentation. |
-| `assets/readme/` | Images used by `readme.md`. Not packaged into the release. |
+| `assets/readme/` | Images used by `readme.md`, drawn by `build.py`. Run it again after changing options, services or SOS scripts. Not packaged into the release. |
 | `playbook.conf` | AME manifest: version, supported builds, options, packages. |
 | `playbook.png` | Playbook icon. Kept at the root because `playbook.conf` and the release workflow reference it. |
 | `readme.md` | Public project overview. |
