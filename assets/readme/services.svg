@@ -7,31 +7,36 @@
 <style>
 text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:21px;fill:#e8ebf0}
 .dim{fill:#8f97a5}
+.s rect{fill:#15181e;stroke:#333842;animation:r 9s ease-in-out infinite;animation-delay:inherit}
+.s text{fill:#8f97a5;animation:t 9s ease-in-out infinite;animation-delay:inherit}
+@keyframes r{0%,42%{fill:#15181e;stroke:#333842}48%,66%{fill:#143a5e;stroke:#4aa8ff}72%,100%{fill:#15181e;stroke:#333842}}
+@keyframes t{0%,42%{fill:#8f97a5}48%,66%{fill:#fff}72%,100%{fill:#8f97a5}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <g clip-path="url(#card)"><rect width="640" height="340" fill="#0b0c0f"/>
 <path d="M-40 330C180 330 380 250 700 20" fill="none" stroke="url(#silk)" stroke-width="46" opacity=".32"/>
 <path d="M-40 372C220 352 430 270 700 74" fill="none" stroke="url(#silk)" stroke-width="3"/>
-<rect x="32" y="34" width="122" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="93" y="62" text-anchor="middle" class="dim">DiagTrack</text>
-<rect x="164" y="34" width="90" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="209" y="62" text-anchor="middle" class="dim">WerSvc</text>
-<rect x="264" y="34" width="58" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="294" y="62" text-anchor="middle" class="dim">Fax</text>
-<rect x="333" y="34" width="133" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="399" y="62" text-anchor="middle" class="dim">MapsBroker</text>
-<rect x="475" y="34" width="133" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="542" y="62" text-anchor="middle" class="dim">RetailDemo</text>
-<rect x="32" y="91" width="59" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="62" y="119" text-anchor="middle" class="dim">bam</text>
-<rect x="101" y="91" width="81" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="142" y="119" text-anchor="middle" class="dim">lfsvc</text>
-<rect x="192" y="91" width="112" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="248" y="119" text-anchor="middle" class="dim">PhoneSvc</text>
-<rect x="314" y="91" width="102" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="365" y="119" text-anchor="middle" class="dim">Spooler</text>
-<rect x="426" y="91" width="81" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="466" y="119" text-anchor="middle" class="dim">wisvc</text>
-<rect x="517" y="91" width="91" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="562" y="119" text-anchor="middle" class="dim">BDESVC</text>
-<rect x="32" y="148" width="178" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="121" y="176" text-anchor="middle" class="dim">WMPNetworkSvc</text>
-<rect x="220" y="148" width="210" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="325" y="176" text-anchor="middle" class="dim">dmwappushservice</text>
-<rect x="440" y="148" width="168" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="524" y="176" text-anchor="middle" class="dim">RemoteAccess</text>
-<rect x="32" y="205" width="99" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="81" y="233" text-anchor="middle" class="dim">CldFlt</text>
-<rect x="141" y="205" width="99" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="190" y="233" text-anchor="middle" class="dim">TrkWks</text>
-<rect x="249" y="205" width="109" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="304" y="233" text-anchor="middle" class="dim">SSDPSRV</text>
-<rect x="369" y="205" width="131" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="434" y="233" text-anchor="middle" class="dim">WpcMonSvc</text>
-<rect x="509" y="205" width="99" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="559" y="233" text-anchor="middle" class="dim">stisvc</text>
-<rect x="32" y="262" width="347" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="205" y="290" text-anchor="middle" class="dim">BcastDVRUserService</text>
-<rect x="389" y="262" width="219" height="42" rx="8" fill="#15181e" stroke="#333842"/><text x="498" y="290" text-anchor="middle" class="dim">diagsvc</text>
+<g class="s" style="animation-delay:0.00s"><rect x="32" y="34" width="122" height="42" rx="8"/><text x="93" y="62" text-anchor="middle">DiagTrack</text></g>
+<g class="s" style="animation-delay:0.09s"><rect x="164" y="34" width="90" height="42" rx="8"/><text x="209" y="62" text-anchor="middle">WerSvc</text></g>
+<g class="s" style="animation-delay:0.18s"><rect x="264" y="34" width="58" height="42" rx="8"/><text x="294" y="62" text-anchor="middle">Fax</text></g>
+<g class="s" style="animation-delay:0.27s"><rect x="333" y="34" width="133" height="42" rx="8"/><text x="399" y="62" text-anchor="middle">MapsBroker</text></g>
+<g class="s" style="animation-delay:0.36s"><rect x="475" y="34" width="133" height="42" rx="8"/><text x="542" y="62" text-anchor="middle">RetailDemo</text></g>
+<g class="s" style="animation-delay:0.45s"><rect x="32" y="91" width="59" height="42" rx="8"/><text x="62" y="119" text-anchor="middle">bam</text></g>
+<g class="s" style="animation-delay:0.54s"><rect x="101" y="91" width="81" height="42" rx="8"/><text x="142" y="119" text-anchor="middle">lfsvc</text></g>
+<g class="s" style="animation-delay:0.63s"><rect x="192" y="91" width="112" height="42" rx="8"/><text x="248" y="119" text-anchor="middle">PhoneSvc</text></g>
+<g class="s" style="animation-delay:0.72s"><rect x="314" y="91" width="102" height="42" rx="8"/><text x="365" y="119" text-anchor="middle">Spooler</text></g>
+<g class="s" style="animation-delay:0.81s"><rect x="426" y="91" width="81" height="42" rx="8"/><text x="466" y="119" text-anchor="middle">wisvc</text></g>
+<g class="s" style="animation-delay:0.90s"><rect x="517" y="91" width="91" height="42" rx="8"/><text x="562" y="119" text-anchor="middle">BDESVC</text></g>
+<g class="s" style="animation-delay:0.99s"><rect x="32" y="148" width="178" height="42" rx="8"/><text x="121" y="176" text-anchor="middle">WMPNetworkSvc</text></g>
+<g class="s" style="animation-delay:1.08s"><rect x="220" y="148" width="210" height="42" rx="8"/><text x="325" y="176" text-anchor="middle">dmwappushservice</text></g>
+<g class="s" style="animation-delay:1.17s"><rect x="440" y="148" width="168" height="42" rx="8"/><text x="524" y="176" text-anchor="middle">RemoteAccess</text></g>
+<g class="s" style="animation-delay:1.26s"><rect x="32" y="205" width="99" height="42" rx="8"/><text x="81" y="233" text-anchor="middle">CldFlt</text></g>
+<g class="s" style="animation-delay:1.35s"><rect x="141" y="205" width="99" height="42" rx="8"/><text x="190" y="233" text-anchor="middle">TrkWks</text></g>
+<g class="s" style="animation-delay:1.44s"><rect x="249" y="205" width="109" height="42" rx="8"/><text x="304" y="233" text-anchor="middle">SSDPSRV</text></g>
+<g class="s" style="animation-delay:1.53s"><rect x="369" y="205" width="131" height="42" rx="8"/><text x="434" y="233" text-anchor="middle">WpcMonSvc</text></g>
+<g class="s" style="animation-delay:1.62s"><rect x="509" y="205" width="99" height="42" rx="8"/><text x="559" y="233" text-anchor="middle">stisvc</text></g>
+<g class="s" style="animation-delay:1.71s"><rect x="32" y="262" width="347" height="42" rx="8"/><text x="205" y="290" text-anchor="middle">BcastDVRUserService</text></g>
+<g class="s" style="animation-delay:1.80s"><rect x="389" y="262" width="219" height="42" rx="8"/><text x="498" y="290" text-anchor="middle">diagsvc</text></g>
 </g>
 <rect x="1" y="1" width="638" height="338" rx="19" fill="none" stroke="#30343d" stroke-width="2"/>
 </svg>
