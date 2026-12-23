@@ -11,6 +11,8 @@ actions:
  - !writeStatus {status: "Copying Files"}
  - !cmd: {exeDir: true, command: 'xcopy "Windows" "%windir%" /E /I /Y', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'xcopy "SOS" "%systemdrive%\SOS" /E /I /Y', wait: true, oobe: true}
+ # xcopy keeps files that were renamed since an older SynergyOS, so remove the old names
+ - !cmd: {command: 'del /f /q "%systemdrive%\SOS\2. Main Configuration\VBS\Disable VBS (default).bat" "%systemdrive%\SOS\2. Main Configuration\VBS\Enable VBS.bat" "%systemdrive%\SOS\2. Main Configuration\Bluetooth\Disable Bluetooth (Default).bat" "%systemdrive%\SOS\2. Main Configuration\Bluetooth\Enable Bluetooth.bat"', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'copy /Y "netfix.bat" "%systemdrive%\SOS\netfix.bat"', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'xcopy "User Account Pictures" "%ProgramData%\Microsoft\User Account Pictures" /E /I /Y', wait: true, oobe: true}
 
