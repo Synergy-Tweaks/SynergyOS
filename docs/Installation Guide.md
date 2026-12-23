@@ -1,84 +1,103 @@
-﻿# 🛠️ SynergyOS User Installation Guide
- <details>
-<summary>What <b>NOT</b> to do on SynergyOS, click to expand</summary>
-<br/>
+# SynergyOS Installation Guide
 
-- Run any other `tweaks` or `optimizers` as SynergyOS is already tweaked. [SynToolkit](https://github.com/synergy-tweaks/syntoolkit) is an exception.
-- Run any external Playbooks on top of SynergyOS. 
+[Releases](https://github.com/synergy-tweaks/synergyos/releases) · [SynToolkit](https://github.com/synergy-tweaks/syntoolkit) · [Video guide](https://youtu.be/Gat-aVYo8uY) · [Discord](https://dsc.gg/kwanteks)
+
+> [!WARNING]
+> SynergyOS is already tweaked. Don't run other tweakers, optimizers or external Playbooks on top of it. [SynToolkit](https://github.com/synergy-tweaks/syntoolkit) is the exception.
+
+## Before you start
+
+- A fresh installation of Windows 10 or 11 ([video guide](https://youtu.be/Gat-aVYo8uY))
+- [AME Wizard](https://download.ameliorated.io/AME%20Beta.zip)
+- The [latest SynergyOS release](https://github.com/synergy-tweaks/synergyos/releases)
+
+## 1. Load the Playbook
+
+1. Run **AME Wizard** as Administrator.
+2. Drag `SynergyOS.apbx` into the window. If that doesn't work, click **Use Existing** and select the file.
+
+<img width="684" height="480" alt="Loading SynergyOS.apbx in AME Wizard" src="https://github.com/user-attachments/assets/42567c5a-e9e3-43b1-bf4f-93e982c3468b" />
+
+## 2. Turn off Windows Security
+
+Click **Run Action**, then **Open Windows Security**, and turn off these four settings:
+
+- Real-time protection
+- Cloud-delivered protection
+- Automatic sample submission
+- Tamper protection
+
+<details>
+<summary>Screenshots</summary>
+<br>
+
+<img width="846" height="577" alt="Disable Security screen in AME Wizard" src="https://github.com/user-attachments/assets/5bbae8b2-ae97-460e-b81b-215d87f85412" />
+<img width="653" height="1350" alt="Windows Security protection toggles" src="https://github.com/user-attachments/assets/a65b3829-e212-4c2d-8d8d-b6521813a889" />
+<img width="849" height="579" alt="AME Wizard after security is disabled" src="https://github.com/user-attachments/assets/3a33423d-285a-41ac-aee4-4e67313afdfb" />
 
 </details>
 
-**Step 1**
-- Be on a Fresh installation of Windows 10/11.
-  - [Video Guide](https://youtu.be/Gat-aVYo8uY)
-- Download [AME Wizard](https://download.ameliorated.io/AME%20Beta.zip)
-- Download [Latest Release of SynergyOS](https://github.com/synergy-tweaks/synergyos/releases)
+## 3. Check compatibility
 
-**Step 2**
-- Launch `AME Wizard` as Administrator.
-- Drag in the `SynergyOS.apbx` file into AME Wizard.
-- If Dragging in doesn't work then click `Use Existing` and click on `SynergyOS.apbx`
-<img width="684" height="480" alt="image" src="https://github.com/user-attachments/assets/42567c5a-e9e3-43b1-bf4f-93e982c3468b" />
+Click **Next** so AME Wizard can check that your Windows version is compatible, then click **Next** again to accept the license agreements.
 
+<details>
+<summary>Screenshots</summary>
+<br>
 
-**Step 3**
-- Disable Security by Clicking on `Run Action`
-- Click on `Open Windows Security` to toggle off the 4 settings.
-  - Real-Time Protection
-  - Cloud-Delivered Protection
-  - Automatic Sample Submission
-  - Tamper Protection
-<img width="846" height="577" alt="image" src="https://github.com/user-attachments/assets/5bbae8b2-ae97-460e-b81b-215d87f85412" />
-<img width="653" height="1350" alt="image" src="https://github.com/user-attachments/assets/a65b3829-e212-4c2d-8d8d-b6521813a889" />
-<img width="849" height="579" alt="image" src="https://github.com/user-attachments/assets/3a33423d-285a-41ac-aee4-4e67313afdfb" />
+<img width="689" height="477" alt="Windows version check" src="https://github.com/user-attachments/assets/0f99a18e-3bb5-4a85-9b86-2c540f5d6329" />
+<img width="689" height="481" alt="License agreement" src="https://github.com/user-attachments/assets/2fde25db-a204-4bb0-8406-824b26e6cc59" />
+<img width="687" height="477" alt="License agreement, continued" src="https://github.com/user-attachments/assets/c33dc5c9-c234-49ab-a957-b29bc4abca15" />
 
-**Step 4**
-- Click `Next` so AME Wizard can Validate your `Windows Version` to determine if its Compatible with SynergyOS.
-- Click `Next` again to Agree to the Licensing Agreements
-<img width="689" height="477" alt="image" src="https://github.com/user-attachments/assets/0f99a18e-3bb5-4a85-9b86-2c540f5d6329" />
-<img width="689" height="481" alt="image" src="https://github.com/user-attachments/assets/2fde25db-a204-4bb0-8406-824b26e6cc59" />
-<img width="687" height="477" alt="image" src="https://github.com/user-attachments/assets/c33dc5c9-c234-49ab-a957-b29bc4abca15" />
+</details>
 
-**Step 5**
-- Click on `Select Features`
-- Choose your `Browser` of Choice. By Default `Brave` is Selected.
-- Browser Options
-  - None (If you already have a browser of choice installed.
-  - Google Chrome (We do not recommend Chrome for privacy reasons.)
-  - Brave (Default Selection)
-  - Firefox
-- [Need Help? Join Our Discord!](https://dsc.gg/kwanteks)
-<img width="690" height="475" alt="image" src="https://github.com/user-attachments/assets/4b2b77b5-dfbc-46ab-afcd-da2be7be020c" />
-<img width="694" height="480" alt="image" src="https://github.com/user-attachments/assets/07e88bcf-4b65-4f82-b6d4-9a65cae2aff4" />
+## 4. Choose a browser
 
-**Step 6**
-- Select general tweaks to apply during SynergyOS installation.
-- Selection Options
-  - Install SynToolkit (Dedicated Application for Post Installation Management)
-  - Remove Edge (irreversible by can be reinstalled later on)(Selected by Default)
-  - Disable Xbox Services (Reversible by SynToolkit or Post Installation Folder)
-  - Disable VBS / HVCI (Reduces Security / Reversible)
-    - [Refer to this to understand security options.](https://github.com/Synergy-Tweaks/SynergyOS#security-options)
+Click **Select Features** and pick one:
 
- - Optional security trade-offs. Leave unchecked unless you accept the risks.
-   - Disable Defender (Reduces Security / Irreversible)
-   - Disable Exploit Mitigations (Reduces Security / Reversible)
-  **Some anti-cheat games require mitigations.**
-- Choose whether User Account Control stays enabled or is disabled.
-  - Disabling UAC removes all elevation prompts.
-   - Enable UAC (Recommended)
-   - Disable UAC (Reduces Security / Reversible)
-  - Only disable UAC if you fully understand.
-- Click  `Ok` after selecting your preferences 
-- Click `Next` to begin the Process.
-<img width="688" height="479" alt="image" src="https://github.com/user-attachments/assets/1b81cd8a-6abb-44b6-833a-90a6ea671646" />
-<img width="691" height="475" alt="image" src="https://github.com/user-attachments/assets/0aacc19d-6919-4c79-9f25-c44b167e589d" />
-<img width="689" height="475" alt="image" src="https://github.com/user-attachments/assets/53bf3267-2f4a-4255-801d-19930fdf8d2e" />
+| Option | Notes |
+| --- | --- |
+| Brave | Default |
+| Firefox | |
+| Google Chrome | Not recommended for privacy reasons |
+| None | If you already have a browser installed |
 
+<img width="690" height="475" alt="Select Features screen" src="https://github.com/user-attachments/assets/4b2b77b5-dfbc-46ab-afcd-da2be7be020c" />
+<img width="694" height="480" alt="Browser selection" src="https://github.com/user-attachments/assets/07e88bcf-4b65-4f82-b6d4-9a65cae2aff4" />
 
+## 5. Choose your Preferences
 
+### General
 
+| Option | Notes |
+| --- | --- |
+| Install SynToolkit | App for managing your system after installation |
+| Remove Edge | Selected by default. Irreversible, but Edge can be reinstalled later |
+| Disable Xbox Services | Reversible with SynToolkit or the Post Installation folder |
+| Disable VBS / HVCI | Reduces security. Reversible |
 
+### Optional security trade-offs
 
+Leave these unchecked unless you accept the risks. Read [Security Options](https://github.com/Synergy-Tweaks/SynergyOS#security-options) first.
 
+| Option | Notes |
+| --- | --- |
+| Disable Defender | Reduces security. **Irreversible** |
+| Disable Exploit Mitigations | Reduces security. Reversible. Some anti-cheat games require mitigations |
 
+### User Account Control
+
+- **Enable UAC** (recommended)
+- **Disable UAC** removes all elevation prompts. Reduces security. Reversible. Only choose this if you fully understand the risk.
+
+## 6. Install
+
+Click **OK** to confirm your choices, then **Next** to start.
+
+<img width="688" height="479" alt="General tweak options" src="https://github.com/user-attachments/assets/1b81cd8a-6abb-44b6-833a-90a6ea671646" />
+<img width="691" height="475" alt="Security options" src="https://github.com/user-attachments/assets/0aacc19d-6919-4c79-9f25-c44b167e589d" />
+<img width="689" height="475" alt="User Account Control options" src="https://github.com/user-attachments/assets/53bf3267-2f4a-4255-801d-19930fdf8d2e" />
+
+---
+
+Need help? [Join our Discord](https://dsc.gg/kwanteks).
