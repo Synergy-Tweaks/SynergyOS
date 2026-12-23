@@ -16,7 +16,7 @@ actions:
  - !cmd: {exeDir: true, command: 'copy /Y "netfix.bat" "%systemdrive%\SOS\netfix.bat"', wait: true, oobe: true}
  - !cmd: {exeDir: true, command: 'xcopy "User Account Pictures" "%ProgramData%\Microsoft\User Account Pictures" /E /I /Y', wait: true, oobe: true}
 
- - !writeStatus {status: "Disabling Windows Defender"}
+ - !writeStatus {status: "Disabling Windows Defender", option: "disable-defender"}
  - !powerShell: {command: '.\DisableDefender.ps1', exeDir: true, wait: true, option: "disable-defender"}
  - !cmd: {command: '"DisableDefenderServices.bat"', exeDir: true, wait: true, option: "disable-defender"}
 
