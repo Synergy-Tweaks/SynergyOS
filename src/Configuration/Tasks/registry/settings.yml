@@ -103,6 +103,8 @@ actions:
  # Win32Prio (can run during ISO injection)
  # 38 (0x26) = short, variable quanta with a 3:1 boost for the foreground app. 36 (0x24) gave no boost.
  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type: REG_DWORD, data: '38', iso: true}
+ # the matching .reg files in the SOS folder were renamed; remove the old names on upgrades
+ - !cmd: {command: 'del /f /q "%systemdrive%\SOS\3. Optional Configuration\Win32 Priority Separation\24 (SOS Default).reg" "%systemdrive%\SOS\3. Optional Configuration\Win32 Priority Separation\26.reg"', wait: true, oobe: true}
 
  # Interrupt Steering Flags (Decimal 2 enables interrupt steering)
  - !registryValue: {path: 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\kernel', value: 'InterruptSteeringFlags', type: REG_DWORD, data: '2', iso: true}
