@@ -41,6 +41,13 @@ reg add "HKLM\SYSTEM\CurrentControlSet\Control\Storage" /v "StorageD3InModernSta
 powershell "Set-CimInstance -Query 'SELECT InstanceName FROM MSPower_DeviceWakeEnable WHERE (Enable = True)' -Namespace 'root\WMI' -Property @{Enable = $false}"
 powershell "Set-CimInstance -Query 'SELECT InstanceName FROM MSPower_DeviceEnable WHERE (Enable = True)' -Namespace 'root\WMI' -Property @{Enable = $false}"
 
+:: Windows refuses to delete the active plan, so switch to Balanced first. Otherwise a
+:: re-run over an older SynergyOS keeps the old plan.
+powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e
 powercfg -delete 77777777-7777-7777-7777-777777777777
 powercfg -import "%WinDir%\sos.pow" 77777777-7777-7777-7777-777777777777
-powercfg -setactive 77777777-7777-7777-7777-777777777777
+
+:: Our plan keeps every core unparked. Ryzen X3D chips with extra cache on only one CCD need
+:: core parking to keep games on that CCD, so they stay on Balanced.
+powershell -NoProfile -Command "if ((Get-CimInstance Win32_Processor).Name -match '\b(7900X3D|7950X3D|9900X3D|9950X3D|7945HX3D|9955HX3D)\b') { exit 1 }"
+if not errorlevel 1 powercfg -setactive 77777777-7777-7777-7777-777777777777

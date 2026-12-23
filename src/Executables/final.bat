@@ -35,21 +35,17 @@ bcdedit /deletevalue useplatformclock
 bcdedit /deletevalue useplatformtick
 bcdedit /set bootmenupolicy Legacy
 
-:: disable DMA remapping
-for /f "delims=" %%i in ('Reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services" /s /f DmaRemappingCompatible ^| findstr "HKEY"') do (
-	Reg add "%%i" /v "DmaRemappingCompatible" /t REG_DWORD /d "0" /f
-)
-
-
-
 Reg add "HKCU\Control Panel\Desktop" /v AutoEndTasks /t REG_SZ /d 1 /f
 Reg add "HKCU\Control Panel\Desktop" /v HungAppTimeout /t REG_SZ /d 1500 /f
 Reg add "HKCU\Control Panel\Desktop" /v WaitToKillTimeout /t REG_SZ /d 2500 /f
 Reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v WaitToKillServiceTimeout /t REG_SZ /d 2500 /f
 
+:: Game Mode stays at the Windows default (on). Older builds turned it off, but Ryzen X3D
+:: chips with two CCDs rely on it to keep games on the cores with the extra cache.
+Reg delete "HKCU\SOFTWARE\Microsoft\GameBar" /v "AllowAutoGameMode" /f >NUL 2>nul
+Reg delete "HKCU\SOFTWARE\Microsoft\GameBar" /v "AutoGameModeEnabled" /f >NUL 2>nul
+
 :: disable game bar
-Reg add "HKCU\SOFTWARE\Microsoft\GameBar" /v "AllowAutoGameMode" /t REG_DWORD /d "0" /f 
-Reg add "HKCU\SOFTWARE\Microsoft\GameBar" /v "AutoGameModeEnabled" /t REG_DWORD /d "0" /f
 Reg add "HKCU\SOFTWARE\Microsoft\GameBar" /v "GamePanelStartupTipIndex" /t REG_DWORD /d "3" /f
 Reg add "HKCU\SOFTWARE\Microsoft\GameBar" /v "ShowStartupPanel" /t REG_DWORD /d "0" /f 
 Reg add "HKCU\SOFTWARE\Microsoft\GameBar" /v "UseNexusForGameBarEnabled" /t REG_DWORD /d "0" /f 
@@ -67,8 +63,9 @@ fsutil quota disable C:
 powershell Set-ExecutionPolicy Unrestricted -Force
 setx POWERSHELL_TELEMETRY_OPTOUT 1
 
-:: Enable Optimizations for Windowed/Borderless Games
-Reg add "HKCU\Software\Microsoft\DirectX\UserGpuPreferences" /v "DirectXUserGlobalSettings" /t REG_SZ /d "SwapEffectUpgradeEnable=1;" /f
+:: Enable Optimizations for Windowed/Borderless Games. The same string also holds the user's
+:: Auto HDR and VRR choices, so change only our part of it.
+powershell -NoProfile -Command "$k='HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'; if (-not (Test-Path $k)) { New-Item $k -Force | Out-Null }; $keep=@(([string](Get-ItemProperty $k).DirectXUserGlobalSettings).Split(';') | Where-Object { $_ -and $_ -notlike 'SwapEffectUpgradeEnable=*' }); Set-ItemProperty $k DirectXUserGlobalSettings ((@('SwapEffectUpgradeEnable=1') + $keep) -join ';' -replace '$',';')"
 
 :: Svchost Split
 Reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "SvcHostSplitThresholdInKB" /t REG_DWORD /d "4294967295" /f

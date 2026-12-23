@@ -48,6 +48,11 @@ foreach ($file in $files) {
         if ($text -match 'CacheIsPowerProtected' -and $text -notmatch 'delete|Remove-ItemProperty|operation:\s*delete') {
             Fail $file.FullName $n 'CacheIsPowerProtected must not be written (skips disk cache flush).'
         }
+
+        # 5. Opting drivers out of DMA remapping weakens Kernel DMA Protection for everyone.
+        if ($text -match 'DmaRemappingCompatible' -and ($text -match '/d\s+"?0\b' -or $text -match "data:\s*'0'" -or $text -match '-Value\s+0\b')) {
+            Fail $file.FullName $n 'DmaRemappingCompatible must not be set to 0 (lowers security, no known gaming benefit).'
+        }
     }
 }
 
