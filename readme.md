@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.webp" alt="SynergyOS" width="100%">
+<img src="assets/readme/banner.svg" alt="SynergyOS" width="100%">
 
 **A Windows 10 and 11 playbook for gaming.**<br>
 Less running in the background, less tracking, and the risky options are left to you.
