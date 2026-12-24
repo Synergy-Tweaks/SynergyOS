@@ -130,8 +130,6 @@ actions:
  - !registryValue {path: 'HKCU\Control Panel\Mouse', value: 'MouseSensitivity', type: REG_SZ, data: '10'}
  - !registryValue {path: 'HKCU\Control Panel\Mouse', value: 'MouseSpeed', type: REG_SZ, data: '0'}
 
- # enable MSI mode for graphics cards that support it but do not use it yet
- - !powerShell: {command: '.\gpu-msi.ps1', runas: trustedInstaller, exeDir: true, wait: true}
 
  # remove gallery in file explorer
  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace_41040327\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}', operation: delete, iso: true}
