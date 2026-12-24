@@ -55,28 +55,6 @@ actions:
       runas: currentUserElevated
       oobe: true
 
-  # RustyFiles (optional — Customization page)
-  - !status: {status: 'Installing RustyFiles', option: 'rustyfiles'}
-  - !powerShell:
-      command: '.\SOFTWARE.ps1 -RustyFiles'
-      exeDir: true
-      wait: true
-      weight: 100
-      option: 'rustyfiles'
-      runas: currentUserElevated
-      oobe: true
-
-  # Windhawk (optional — Customization page)
-  - !status: {status: 'Installing Windhawk', option: 'windhawk'}
-  - !powerShell:
-      command: '.\SOFTWARE.ps1 -Windhawk'
-      exeDir: true
-      wait: true
-      weight: 100
-      option: 'windhawk'
-      runas: currentUserElevated
-      oobe: true
-
 # !download defaults to injection (offline cache); !cmd installs run at OOBE / live run
   - !status: {status: 'Installing .NET 8 Desktop Runtime'}
   - !download: {url: 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe', destination: '%temp%\dotnet8_desktop_x64.exe', overwrite: true, package: 'dotnet'}
