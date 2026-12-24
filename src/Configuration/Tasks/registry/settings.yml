@@ -101,7 +101,10 @@ actions:
  - !registryValue: {path: 'HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32', value: '', type: REG_SZ, data: ''}
 
  # Win32Prio (can run during ISO injection)
- - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type: REG_DWORD, data: '36', iso: true}
+ # 38 (0x26) = short, variable quanta with a 3:1 boost for the foreground app. 36 (0x24) gave no boost.
+ - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', type: REG_DWORD, data: '38', iso: true}
+ # the matching .reg files in the SOS folder were renamed; remove the old names on upgrades
+ - !cmd: {command: 'del /f /q "%systemdrive%\SOS\3. Optional Configuration\Win32 Priority Separation\24 (SOS Default).reg" "%systemdrive%\SOS\3. Optional Configuration\Win32 Priority Separation\26.reg"', wait: true, oobe: true}
 
  # Interrupt Steering Flags (Decimal 2 enables interrupt steering)
  - !registryValue: {path: 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\kernel', value: 'InterruptSteeringFlags', type: REG_DWORD, data: '2', iso: true}
@@ -127,15 +130,6 @@ actions:
  - !registryValue {path: 'HKCU\Control Panel\Mouse', value: 'MouseSensitivity', type: REG_SZ, data: '10'}
  - !registryValue {path: 'HKCU\Control Panel\Mouse', value: 'MouseSpeed', type: REG_SZ, data: '0'}
 
- # enable MSI Mode for PCI devices
- - !cmd:
-    command: >-
-      for %%C in (Win32_IDEController Win32_VideoController Win32_NetworkAdapter) do (
-        for /f "tokens=*" %%g in ('powershell -NoProfile -Command "Get-WmiObject -Class %%C -ErrorAction SilentlyContinue | Where-Object {$_.PNPDeviceID -like 'PCI\VEN_*'} | Select-Object -ExpandProperty PNPDeviceID"') do (
-          Reg add "HKLM\SYSTEM\CurrentControlSet\Enum\%%g\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties" /v "MSISupported" /t REG_DWORD /d 1 /f
-        )
-      )
-    wait: true
 
  # remove gallery in file explorer
  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace_41040327\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}', operation: delete, iso: true}
@@ -184,9 +178,10 @@ actions:
  - !registryValue: {path: 'HKU\.DEFAULT\Software\Policies\Microsoft\Windows\Explorer', value: 'NoBalloonFeatureAdvertisements', type: REG_DWORD, data: '1', iso: true}
  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications', value: 'NoCloudApplicationNotification', type: REG_DWORD, data: '1', iso: true}
 
- # Disable Memory Compression
+ # Disable Memory Compression only with 24 GB of RAM or more. With less, a game that fills
+ # the memory would page to disk instead, which shows up as stutter.
  # Disable-MMAgent needs SysMain startable (1058 when it is Disabled). 1.6 and 1.7 left SysMain Disabled on upgrades; fix the startup type only in that case.
- - !powerShell: {command: 'if ((Get-Service SysMain).StartType -eq "Disabled") { Set-Service SysMain -StartupType Automatic }; Disable-MMAgent -MemoryCompression', wait: true}
+ - !powerShell: {command: 'if ((Get-Service SysMain).StartType -eq "Disabled") { Set-Service SysMain -StartupType Automatic }; if ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory -ge 23GB) { Disable-MMAgent -MemoryCompression } else { Enable-MMAgent -MemoryCompression }', wait: true}
 
  - !writeStatus {status: "Disabling Mitigations", option: "disable-mitigations"}
  - !cmd: {command: '"mitigations.bat"', runas: trustedInstaller, exeDir: true, wait: true, option: "disable-mitigations"}
