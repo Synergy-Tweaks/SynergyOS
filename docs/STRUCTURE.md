@@ -29,5 +29,5 @@
 - A script that AME runs goes in `Executables/` and is referenced from `Configuration/custom.yml` or the relevant `Configuration/Tasks/*.yml` with `exeDir: true`.
 - A manual utility goes in `Executables/Tools/`.
 - A static asset that nothing references goes in `Executables/Assets/`.
-- A payload that is copied into Windows goes in `Executables/Windows/`, `Executables/SOS/`, or `Executables/User Account Pictures/`, and the matching `xcopy` command in `Configuration/custom.yml` must be updated.
+- A powershell script is called in YAML that copies the profiles into Windows goes in `Executables/Windows/`, `Executables/SOS/`, or `Executables/User Account Pictures/`, and the matching copy step in `Configuration/custom.yml` must be updated.
 - Internal reports, task notes, and local tool state are ignored by `.gitignore`; keep them out of commits.
