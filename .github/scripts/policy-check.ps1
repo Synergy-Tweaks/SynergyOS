@@ -34,8 +34,11 @@ foreach ($file in $files) {
         if ($isRepair) { continue }
 
         # 2. 1.7 regression: text input service switched off.
+        if ($text -match 'reg(\.exe)?\s+delete\b.*InputServiceEnabled') {
+            Fail $file.FullName $n 'InputServiceEnabled must not be deleted; the Windows default is 1.'
+        }
         if ($text -match 'InputServiceEnabled' -and
-            ($text -match '/d\s+0\b' -or $text -match "data:\s*'0'" -or $text -match '-Value\s+0\b')) {
+            ($text -match '/d\s+"?0\b' -or $text -match "data:\s*'0'" -or $text -match '-Value\s+0\b')) {
             Fail $file.FullName $n 'InputServiceEnabled must not be set to 0 (breaks the language bar / touch keyboard).'
         }
 
