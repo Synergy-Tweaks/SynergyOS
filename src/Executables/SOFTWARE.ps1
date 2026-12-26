@@ -129,6 +129,28 @@ function Get-LatestSynToolkitInstaller {
     return $null
 }
 
+# Returns the installed SynToolkit version, or $null when it is missing, broken or unreadable.
+# The key is the installer's AppId, which never changes between versions.
+function Get-InstalledSynToolkitVersion {
+    $hklm = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64')
+    $key = $hklm.OpenSubKey('SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{FE4CD776-C158-49D7-8B5F-F73D3D342E8C}_is1')
+    if (!$key) { return $null }
+
+    $location = [string]$key.GetValue('InstallLocation')
+    if (!$location -or !(Test-Path -LiteralPath (Join-Path $location 'SynToolkit.exe') -PathType Leaf)) { return $null }
+
+    return ConvertTo-FullVersion ([string]$key.GetValue('DisplayVersion'))
+}
+
+# [version]'1.9' is lower than [version]'1.9.0', so fill in the missing parts before comparing.
+function ConvertTo-FullVersion {
+    param([string]$Text)
+
+    if ($Text -notmatch '^\d+(\.\d+){1,3}$') { return $null }
+    $parts = @($Text.Split('.')) + @('0', '0')
+    return [version]($parts[0..3] -join '.')
+}
+
 $tempDir = Join-Path -Path $env:TEMP -ChildPath ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 Push-Location $tempDir
@@ -139,6 +161,15 @@ if ($SynToolkit) {
         Write-Output "SynToolkit was NOT installed: $script:SynToolkitFailureReason. Install it manually: https://github.com/Synergy-Tweaks/SynToolkit/releases/latest"
         Remove-TempDirectory
         exit 1
+    }
+
+    # Reinstalling the same version downloads the whole installer again for nothing.
+    $installedVersion = Get-InstalledSynToolkitVersion
+    $latestVersion = ConvertTo-FullVersion ([regex]::Match($synToolkitInstaller.FileName, '\d+(?:\.\d+){1,3}').Value)
+    if ($installedVersion -and $latestVersion -and ($installedVersion -ge $latestVersion)) {
+        Write-Output "SynToolkit $installedVersion is already installed and up to date, skipping."
+        Remove-TempDirectory
+        exit
     }
 
     $synToolkitInstallerPath = Join-Path $tempDir $synToolkitInstaller.FileName
