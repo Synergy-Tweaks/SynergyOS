@@ -27,6 +27,8 @@ Click **Run Action**, then **Open Windows Security**, and turn off these four se
 - Automatic sample submission
 - Tamper protection
 
+This is only for the installation. You turn them back on in [step 7](#7-turn-windows-security-back-on).
+
 <details>
 <summary>Screenshots</summary>
 <br>
@@ -97,6 +99,16 @@ Click **OK** to confirm your choices, then **Next** to start.
 <img width="688" height="479" alt="General tweak options" src="https://github.com/user-attachments/assets/1b81cd8a-6abb-44b6-833a-90a6ea671646" />
 <img width="691" height="475" alt="Security options" src="https://github.com/user-attachments/assets/0aacc19d-6919-4c79-9f25-c44b167e589d" />
 <img width="689" height="475" alt="User Account Control options" src="https://github.com/user-attachments/assets/53bf3267-2f4a-4255-801d-19930fdf8d2e" />
+
+## 7. Turn Windows Security back on
+
+Skip this step if you selected **Disable Defender**.
+
+SynergyOS does not turn the settings from step 2 back on for you. When the installation is finished and your PC has restarted:
+
+1. Open **Windows Security** > **Virus & threat protection** > **Manage settings**.
+2. Turn on **Real-time protection**, **Cloud-delivered protection** and **Tamper protection**. Windows may have turned some of them on already.
+3. **Automatic sample submission** is your choice. It sends suspicious files to Microsoft.
 
 ---
 
